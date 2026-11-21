@@ -4,21 +4,16 @@ services:
   s3:
     build:
       context: ./docker
-      dockerfile: minio.Dockerfile
+      dockerfile: garage.Dockerfile
     healthcheck:
-      test: mc admin info local
+      test: test -f /tmp/ready
       interval: 5s
       timeout: 5s
       retries: 5
-    environment:
-      INITIAL_BUCKETS: 'local/tarpisto-local'
-      MINIO_ROOT_USER: tarpisto
-      MINIO_ROOT_PASSWORD: tarpisto
     volumes:
-      - tarpisto-minio-data:/data
+      - tarpisto-garage-data:/data
     ports:
       - 127.0.0.1::9001 # S3
-      - 127.0.0.1::9002 # Console
 
   db:
     image: postgres:16.1-alpine
@@ -39,4 +34,4 @@ services:
 
 volumes:
   tarpisto-pg-data:
-  tarpisto-minio-data:
+  tarpisto-garage-data:

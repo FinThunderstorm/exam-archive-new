@@ -9,9 +9,6 @@ function main() {
     required_command npm
     pushd "$repository"
 
-    db_health_check
-    s3_health_check
-
     get_environment_variables
 
     npm run db:migrate

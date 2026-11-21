@@ -81,58 +81,9 @@ function npm_ci() {
     popd
 }
 
-function db_health_check() {
-    pushd "$repository"
-
-    echo "::debug::Database health check in $COMPOSE_PROJECT_NAME"
-    COUNTER=0
-    until compose_cmd exec -t db pg_isready -U tarpisto &>/dev/null; do
-        echo "Waiting for database to be healthy. Trying again in 5 seconds."
-
-        COUNTER=$((COUNTER+1))
-
-        if [ $COUNTER -gt 10 ]
-        then
-            echo "::error title={"DB Health check"}::Database not responding after 10 tries. Exiting."
-            exit 1
-        fi
-
-        sleep 5;
-    done
-
-    popd
-}
-
-function s3_health_check() {
-    pushd "$repository"
-
-    required_command curl
-
-    echo "::debug::S3 health check in $COMPOSE_PROJECT_NAME"
-    COUNTER=0
-    until curl -I "http://$(compose_cmd port s3 9001)/minio/health/live" &>/dev/null; do
-        echo "Waiting for s3 to be healthy. Trying again in 5 seconds."
-
-        COUNTER=$((COUNTER+1))
-
-        if [ $COUNTER -gt 10 ]
-        then
-            echo "::error title={"S3 Health check"}::Database not responding after 10 tries. Exiting."
-            exit 1
-        fi
-
-        sleep 5;
-    done
-
-    popd
-}
-
 function start_db_s3() {
     echo "::group::Starting database and S3"
-    compose_cmd up -d db s3
-
-    db_health_check
-    s3_health_check
+    compose_cmd up -d --build --wait db s3
     echo "::endgroup::"
 }
 
@@ -199,8 +150,8 @@ function get_environment_variables() {
         export NEXTAUTH_SECRET=${NEXTAUTH_SECRET:-"catlike-meringue-tying-PASTERN-bed-simply"}
 
         export AWS_REGION=${AWS_REGION:-"eu-west-1"}
-        export AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-"tarpisto"}
-        export AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-"tarpisto"}
+        export AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-"GK000000000000000000000000"}
+        export AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-"0000000000000000000000000000000000000000000000000000000000000000"}
 
         export AWS_S3_ENDPOINT=${AWS_S3_ENDPOINT:-"http://$(compose_cmd port s3 9001)"}
         export AWS_S3_BUCKET_ID=${AWS_S3_BUCKET_ID:-"tarpisto-local"}

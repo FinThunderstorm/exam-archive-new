@@ -20,6 +20,8 @@ docker_health_check
 function main() {
     pushd "$repository"
 
+    start_db_s3
+
     session="tarpisto"
 
     tmux kill-session -t $session || true
