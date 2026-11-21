@@ -1,5 +1,5 @@
 import { PutObjectCommand, PutObjectCommandInput } from '@aws-sdk/client-s3'
-import contentDisposition from 'content-disposition'
+import { create as contentDisposition } from 'content-disposition'
 import { randomUUID as uuidv4 } from 'crypto'
 import { transliterate } from 'transliteration'
 
