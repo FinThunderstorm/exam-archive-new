@@ -12,7 +12,7 @@ export class FileList {
 
   constructor(public readonly page: Page) {
     this.fileInput = this.page.locator('input[type=file]')
-    this.uploadButton = this.page.getByRole('button', { name: 'Upload' })
+    this.uploadButton = this.page.getByRole('button', { name: 'Upload files' })
   }
 
   async goto(courseId: number, courseName: string) {

@@ -489,7 +489,7 @@ test.describe('FileListing functions right', () => {
       buffer: Buffer.from('Test file.')
     })
 
-    const uploadButton = page.getByRole('button', { name: 'Upload' })
+    const uploadButton = page.getByRole('button', { name: 'Upload files' })
     await expect(uploadButton).toBeVisible()
     await uploadButton.click()
 
@@ -540,7 +540,7 @@ test.describe('FileListing functions right', () => {
       buffer: Buffer.from('Test file.')
     })
 
-    const uploadButton = page.getByRole('button', { name: 'Upload' })
+    const uploadButton = page.getByRole('button', { name: 'Upload files' })
     await expect(uploadButton).toBeVisible()
     await uploadButton.click()
 
@@ -591,7 +591,7 @@ test.describe('FileListing functions right', () => {
       buffer: Buffer.from('Test file.')
     })
 
-    const uploadButton = page.getByRole('button', { name: 'Upload' })
+    const uploadButton = page.getByRole('button', { name: 'Upload files' })
     await expect(uploadButton).toBeVisible()
     await uploadButton.click()
 
@@ -642,7 +642,7 @@ test.describe('FileListing functions right', () => {
       buffer: Buffer.from('Test file.')
     })
 
-    const uploadButton = page.getByRole('button', { name: 'Upload' })
+    const uploadButton = page.getByRole('button', { name: 'Upload files' })
     await expect(uploadButton).toBeVisible()
     await uploadButton.click()
 
@@ -685,7 +685,7 @@ test.describe('FileListing functions right', () => {
       buffer: Buffer.from('Test file.')
     })
 
-    const uploadButton = page.getByRole('button', { name: 'Upload' })
+    const uploadButton = page.getByRole('button', { name: 'Upload files' })
     await expect(uploadButton).toBeVisible()
     await uploadButton.click()
 
@@ -726,7 +726,7 @@ test.describe('FileListing functions right', () => {
       }
     ])
 
-    const uploadButton = page.getByRole('button', { name: 'Upload' })
+    const uploadButton = page.getByRole('button', { name: 'Upload files' })
     await expect(uploadButton).toBeVisible()
     await uploadButton.click()
 
