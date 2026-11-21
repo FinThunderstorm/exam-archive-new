@@ -1,14 +1,11 @@
+import { CourseIdParams } from '@lib/types'
 import { getCourseInfo } from '@services/archive'
 import { validateRights } from '@services/tkoUserService'
 import { NextResponse } from 'next/server'
 
 export const GET = async (
   req: Request,
-  {
-    params
-  }: {
-    params: { courseId: string }
-  }
+  { params }: RouteContext<'/api/courses/[courseId]'>
 ) => {
   try {
     const isRights = await validateRights('access')
@@ -21,12 +18,16 @@ export const GET = async (
       )
     }
 
-    const courseId = parseInt(params.courseId, 10)
+    const parsedParams = CourseIdParams.safeParse(await params)
+    if (!parsedParams.success) {
+      return NextResponse.json({ error: '404 Not found' }, { status: 404 })
+    }
+    const { courseId } = parsedParams.data
 
     const course = await getCourseInfo(courseId)
 
     if (!course) {
-      return NextResponse.json({ error: '404 Not found' }, { status: 400 })
+      return NextResponse.json({ error: '404 Not found' }, { status: 404 })
     }
 
     return NextResponse.json(course)

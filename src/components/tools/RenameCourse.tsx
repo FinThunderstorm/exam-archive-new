@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { urlForCourseListing } from '@lib/courses'
@@ -47,6 +48,7 @@ const RenameCourse = async ({ currentName, courseId }: RenameCourseProps) => {
 
     const renamedCourse = await renameCourse(course.id, body.data)
 
+    revalidatePath('/', 'layout')
     redirect(urlForCourseListing())
   }
 

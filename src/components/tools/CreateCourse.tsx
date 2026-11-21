@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { urlForCourse } from '@lib/courses'
@@ -28,6 +29,7 @@ const CreateCourse = async () => {
 
     const createdCourse = await createCourse({ name: body.data })
 
+    revalidatePath('/', 'layout')
     redirect(urlForCourse(createdCourse.id, createdCourse.name))
   }
 

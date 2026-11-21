@@ -1,16 +1,20 @@
 import { notFound } from 'next/navigation'
 
-import { parseSlug } from '@lib/courses'
+import { CourseSlugParams } from '@lib/types'
 import { getCourseInfo } from '@services/archive'
 
 import DeleteCourse from '@components/tools/DeleteCourse'
 import RenameCourse from '@components/tools/RenameCourse'
 import { validateUserRights } from '@services/tkoUserService'
 
-const Page = async ({ params }: { params: { slug: string } }) => {
+const Page = async ({ params }: PageProps<'/courses/[slug]/manage'>) => {
   await validateUserRights('rename', 'remove')
 
-  const { id } = parseSlug(params.slug)
+  const parsedParams = CourseSlugParams.safeParse(await params)
+  if (!parsedParams.success) {
+    notFound()
+  }
+  const { id } = parsedParams.data
 
   const course = await getCourseInfo(id)
 

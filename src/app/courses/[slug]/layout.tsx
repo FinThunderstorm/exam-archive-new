@@ -1,20 +1,22 @@
-import React from 'react'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import Link from 'next/link'
 
-import { urlForCourse, parseSlug, verifyCourseSlug } from '@lib/courses'
+import { urlForCourse, verifyCourseSlug } from '@lib/courses'
+import { CourseSlugParams } from '@lib/types'
 import { getCourseInfo } from '@services/archive'
 
 import ListingNavigation from '@components/Navigation'
 
 export const generateMetadata = async ({
   params
-}: {
-  params: { slug: string }
-}): Promise<Metadata> => {
-  const { id } = parseSlug(params.slug)
+}: LayoutProps<'/courses/[slug]'>): Promise<Metadata> => {
+  const parsedParams = CourseSlugParams.safeParse(await params)
+  if (!parsedParams.success) {
+    notFound()
+  }
+  const { id } = parsedParams.data
   const course = await getCourseInfo(id)
 
   if (!course) {
@@ -27,14 +29,12 @@ export const generateMetadata = async ({
   }
 }
 
-const Layout = async ({
-  children,
-  params
-}: {
-  children: React.ReactNode
-  params: { slug: string }
-}) => {
-  const { id, courseSlug } = parseSlug(params.slug)
+const Layout = async ({ children, params }: LayoutProps<'/courses/[slug]'>) => {
+  const parsedParams = CourseSlugParams.safeParse(await params)
+  if (!parsedParams.success) {
+    notFound()
+  }
+  const { id, courseSlug } = parsedParams.data
   const course = await getCourseInfo(id)
 
   if (!course) {

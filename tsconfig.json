@@ -13,10 +13,10 @@
     "noEmit": true,
     "esModuleInterop": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true,
     "baseUrl": ".",
     "paths": {
@@ -56,6 +56,8 @@
     "**/*.tsx",
     "dist/development/types/**/*.ts",
     "dist/production/types/**/*.ts",
-    "dist/test/types/**/*.ts"
+    "dist/test/types/**/*.ts",
+    "dist/development/dev/types/**/*.ts",
+    "dist/test/dev/types/**/*.ts"
   ]
 }

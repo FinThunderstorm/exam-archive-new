@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { urlForCourse } from '@lib/courses'
@@ -29,6 +30,7 @@ const DeleteFile = async ({ fileId, fileName }: DeleteFileProps) => {
 
     await deleteFile(fileId)
 
+    revalidatePath('/', 'layout')
     redirect(urlForCourse(course.id, course.name))
   }
 

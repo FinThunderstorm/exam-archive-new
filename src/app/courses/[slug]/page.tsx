@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 
-import { parseSlug } from '@lib/courses'
+import { CourseSlugParams } from '@lib/types'
 import { getSessionUser } from '@services/tkoUserService'
 import { getCourseInfo } from '@services/archive'
 
@@ -8,9 +8,13 @@ import FileListHeader from '@components/FileList/FileListHeader'
 import NotFound from '@components/FileList/NotFound'
 import FileListItem from '@components/FileList/FileListItem'
 
-const Page = async ({ params }: { params: { slug: string } }) => {
+const Page = async ({ params }: PageProps<'/courses/[slug]'>) => {
   const { rights } = await getSessionUser()
-  const { id: courseId } = parseSlug(params.slug)
+  const parsedParams = CourseSlugParams.safeParse(await params)
+  if (!parsedParams.success) {
+    notFound()
+  }
+  const { id: courseId } = parsedParams.data
 
   const course = await getCourseInfo(courseId)
 

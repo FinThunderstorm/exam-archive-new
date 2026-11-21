@@ -27,6 +27,7 @@ export class FileList {
     await this.page.goto(urlForCourseListing())
     const courseName = (await this.page
       .locator(`[data-course-id="${courseId}"]`)
+      .first()
       .getAttribute('data-course-name')) as string
     await this.page.goto(urlForFileUpload(courseId, courseName))
   }
@@ -35,6 +36,7 @@ export class FileList {
     await this.page.goto(urlForCourseListing())
     const courseId = (await this.page
       .locator(`[data-course-name="${courseName}"]`)
+      .first()
       .getAttribute('data-course-id')) as string
     await this.page.goto(urlForFileUpload(parseInt(courseId), courseName))
   }

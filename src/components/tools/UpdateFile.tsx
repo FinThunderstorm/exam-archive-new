@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import contentDisposition from 'content-disposition'
 import { transliterate } from 'transliteration'
@@ -78,6 +79,7 @@ const UpdateFile = async ({
       return
     }
 
+    revalidatePath('/', 'layout')
     redirect(urlForCourse(info.courseId, info.courseName))
   }
 

@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 
+import { FileIdParams } from '@lib/types'
 import { getFileNameById } from '@services/archive'
 
 import UpdateFile from '@components/tools/UpdateFile'
@@ -8,14 +9,16 @@ import { validateUserRights } from '@services/tkoUserService'
 
 const Page = async ({
   params
-}: {
-  params: { fileId: string; fileName: string }
-}) => {
+}: PageProps<'/files/[fileId]/[fileName]/manage'>) => {
   await validateUserRights('rename', 'remove')
 
-  const fileId = parseInt(params.fileId, 10)
+  const parsedParams = FileIdParams.safeParse(await params)
+  if (!parsedParams.success) {
+    notFound()
+  }
+  const { fileId } = parsedParams.data
 
-  const file = await getFileNameById(parseInt(params.fileId))
+  const file = await getFileNameById(fileId)
 
   if (!file) {
     notFound()

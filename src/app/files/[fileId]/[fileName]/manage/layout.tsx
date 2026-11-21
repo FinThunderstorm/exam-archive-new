@@ -1,18 +1,20 @@
-import React from 'react'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { urlForCourse } from '@lib/courses'
+import { FileIdParams } from '@lib/types'
 import { getFileNameById } from '@services/archive'
 
 import ListingNavigation from '@components/Navigation'
 
 export const generateMetadata = async ({
   params
-}: {
-  params: { fileId: string; fileName: string }
-}): Promise<Metadata> => {
-  const fileId = parseInt(params.fileId, 10)
+}: LayoutProps<'/files/[fileId]/[fileName]/manage'>): Promise<Metadata> => {
+  const parsedParams = FileIdParams.safeParse(await params)
+  if (!parsedParams.success) {
+    notFound()
+  }
+  const { fileId } = parsedParams.data
 
   const file = await getFileNameById(fileId)
 
@@ -29,11 +31,12 @@ export const generateMetadata = async ({
 const Layout = async ({
   children,
   params
-}: {
-  children: React.ReactNode
-  params: { fileId: string; fileName: string }
-}) => {
-  const fileId = parseInt(params.fileId, 10)
+}: LayoutProps<'/files/[fileId]/[fileName]/manage'>) => {
+  const parsedParams = FileIdParams.safeParse(await params)
+  if (!parsedParams.success) {
+    notFound()
+  }
+  const { fileId } = parsedParams.data
 
   const file = await getFileNameById(fileId)
 

@@ -3,6 +3,7 @@ import contentDisposition from 'content-disposition'
 import { randomUUID as uuidv4 } from 'crypto'
 import { transliterate } from 'transliteration'
 
+import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import configs from '@lib/config'
@@ -75,6 +76,7 @@ const UploadFiles = async ({ courseId }: UploadFileProps) => {
         return createdFile
       })
     )
+    revalidatePath('/', 'layout')
     redirect(urlForCourse(course.id, course.name))
   }
 

@@ -1,4 +1,3 @@
-import { notFound } from 'next/navigation'
 import { dbPool } from '@lib/db'
 import {
   Course,

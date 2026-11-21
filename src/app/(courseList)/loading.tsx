@@ -8,7 +8,7 @@ const Loading = async () => {
 
   return (
     <main
-      role="alert"
+      aria-busy="true"
       aria-label="Loading courses..."
       className="list-container divide-y pb-5"
     >

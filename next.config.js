@@ -10,12 +10,10 @@ const nextConfig = {
   distDir: `dist/${process.env.NODE_ENV}`,
   reactStrictMode: true,
   experimental: {
-    serverActions: { bodySizeLimit: '25mb' },
-    instrumentationHook: true
-    // ppr: true // is coming in upcoming version, curr only in canary. enabled when in stable Next.js
+    serverActions: { bodySizeLimit: '25mb' }
   },
   devIndicators: {
-    buildActivityPosition: 'bottom-right'
+    position: 'bottom-right'
   },
   sassOptions: {
     includePaths: [path.join(__dirname, 'styles')]

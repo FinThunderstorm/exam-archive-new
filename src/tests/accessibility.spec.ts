@@ -102,7 +102,7 @@ test.describe('accessibility tests', () => {
   }) => {
     await courseList.goto()
     await page
-      .locator(`[data-course-name="Introduction to testing ${testId}"]`)
+      .getByRole('row', { name: `Introduction to testing ${testId}` })
       .waitFor()
 
     const accessibilityScanResults = await new AxeBuilder({ page })
@@ -219,9 +219,8 @@ test.describe('accessibility tests', () => {
     courseList
   }, { testId, title }) => {
     await courseList.gotoCourseByName(`Introduction to testing ${testId}`)
-    await page
-      .locator(`[data-course-name="Introduction to testing ${testId}"]`)
-      .waitFor()
+    await page.getByRole('table', { name: 'Exams' }).waitFor()
+    await expect(page.locator('main[aria-busy]')).toHaveCount(0)
 
     const accessibilityScanResults = await new AxeBuilder({ page })
       .exclude('next-route-announcer')
@@ -243,9 +242,8 @@ test.describe('accessibility tests', () => {
     testId
   }) => {
     await courseList.gotoCourseByName(`Advanced course in Testing ${testId}`)
-    await page
-      .locator(`[data-course-name="Advanced course in Testing ${testId}"]`)
-      .waitFor()
+    await page.getByRole('table', { name: 'Exams' }).waitFor()
+    await expect(page.locator('main[aria-busy]')).toHaveCount(0)
 
     const accessibilityScanResults = await new AxeBuilder({ page })
       .exclude('next-route-announcer')

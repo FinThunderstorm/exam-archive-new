@@ -198,3 +198,18 @@ export const UpdateFileInfo = z
     type: obj.type
   }))
 export type UpdateFileInfo = z.infer<typeof UpdateFileInfo>
+
+export const FileIdParams = z.object({
+  fileId: z.coerce.number().int().positive()
+})
+
+export const CourseIdParams = z.object({
+  courseId: z.coerce.number().int().positive()
+})
+
+export const CourseSlugParams = z
+  .object({ slug: z.string().regex(/^[1-9]\d*-/) })
+  .transform(({ slug }) => {
+    const [id, ...rest] = slug.split('-')
+    return { id: Number(id), courseSlug: rest.join('-') }
+  })

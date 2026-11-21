@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { urlForCourseListing } from '@lib/courses'
@@ -27,6 +28,7 @@ const DeleteCourse = async ({ courseId, courseName }: DeleteCourseProps) => {
       console.error(e)
       return
     }
+    revalidatePath('/', 'layout')
     redirect(urlForCourseListing())
   }
 

@@ -11,10 +11,6 @@ const Error = ({ error, reset }: { error: Error; reset: () => void }) => {
     console.error('Error:', error)
   }, [error])
 
-  if (error.message === 'NEXT_NOT_FOUND') {
-    return <></>
-  }
-
   return (
     <main>
       <div
