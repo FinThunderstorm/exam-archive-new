@@ -102,7 +102,7 @@ export const FileLI = z
     file_name: z.string(),
     mime_type: z.string(),
     upload_date: z.date(),
-    file_path: z.string().uuid()
+    file_path: z.guid()
   })
   .transform(file => ({
     id: file.id,
