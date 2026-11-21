@@ -18,22 +18,21 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "baseUrl": ".",
     "paths": {
       "@components/*": [
-        "src/components/*"
+        "./src/components/*"
       ],
       "@services/*": [
-        "src/services/*"
+        "./src/services/*"
       ],
       "@lib/*": [
-        "src/lib/*"
+        "./src/lib/*"
       ],
       "@styles/*": [
-        "src/styles/*"
+        "./src/styles/*"
       ],
       "@media/*": [
-        "src/media/*"
+        "./src/media/*"
       ]
     },
     "plugins": [
@@ -58,6 +57,7 @@
     "dist/production/types/**/*.ts",
     "dist/test/types/**/*.ts",
     "dist/development/dev/types/**/*.ts",
-    "dist/test/dev/types/**/*.ts"
+    "dist/test/dev/types/**/*.ts",
+    "dist/production/dev/types/**/*.ts"
   ]
 }
