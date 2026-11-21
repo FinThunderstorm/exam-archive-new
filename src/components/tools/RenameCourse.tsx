@@ -27,22 +27,22 @@ const RenameCourse = async ({ currentName, courseId }: RenameCourseProps) => {
 
     const body = CourseName.safeParse(formData.get('courseName'))
     if (!body.success) {
-      return 'Invalid course name'
+      return
     }
 
     const courseId = parseInt(formData.get('courseId') as unknown as string, 10) // TODO: make better type check
     const course = await getCourseInfo(courseId)
     if (!course) {
-      return 'Course not found'
+      return
     }
 
     if (body.data === course.name) {
-      return 'No changes needed'
+      return
     }
 
     const existingCourse = await findCourseByName(body.data.trim())
     if (existingCourse) {
-      return `Course ${existingCourse.name} already exists!`
+      return
     }
 
     const renamedCourse = await renameCourse(course.id, body.data)

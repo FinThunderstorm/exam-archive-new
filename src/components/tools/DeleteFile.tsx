@@ -24,7 +24,7 @@ const DeleteFile = async ({ fileId, fileName }: DeleteFileProps) => {
     const course = await findCourseByFileId(fileId)
 
     if (!course) {
-      return 'File does not exist.'
+      return
     }
 
     await deleteFile(fileId)

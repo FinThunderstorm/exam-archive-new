@@ -29,7 +29,7 @@ const UploadFiles = async ({ courseId }: UploadFileProps) => {
 
     const course = await getCourseInfo(courseId)
     if (course === null) {
-      return 'Cannot upload a file to a course that does not exist.'
+      return
     }
 
     const files = [...formData.values()]

@@ -36,24 +36,24 @@ const UpdateFile = async ({
       type: formData.get('type')
     })
     if (!body.success) {
-      return 'Invalid file parameters'
+      return
     }
 
     const { fileId, fileName, type } = body.data
 
     const info = await getFileNameById(fileId)
     if (!info) {
-      return `File not found`
+      return
     }
 
     if (fileName === currentName && type === currentType) {
-      return 'No changes needed'
+      return
     }
 
     const updatedFile = await updateFile(fileId, type, fileName)
 
     if (updatedFile === null) {
-      return 'Failed to update file'
+      return
     }
 
     // To change the Content Disposition header on S3, we need to make a copy of the
@@ -75,7 +75,7 @@ const UpdateFile = async ({
     } catch (e) {
       // s3 failed! revert!
       await updateFile(fileId, type, currentName)
-      return 'Failed to rename in S3 '
+      return
     }
 
     redirect(urlForCourse(info.courseId, info.courseName))

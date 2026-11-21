@@ -18,12 +18,12 @@ const CreateCourse = async () => {
 
     const body = CourseName.safeParse(formData.get('courseName'))
     if (!body.success) {
-      return 'Invalid course name'
+      return
     }
 
     const existingCourse = await findCourseByName(body.data.trim())
     if (existingCourse) {
-      return `Course ${existingCourse.name} already exists!`
+      return
     }
 
     const createdCourse = await createCourse({ name: body.data })
