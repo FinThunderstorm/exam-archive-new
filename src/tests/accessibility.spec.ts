@@ -221,6 +221,7 @@ test.describe('accessibility tests', () => {
     await courseList.gotoCourseByName(`Introduction to testing ${testId}`)
     await page.getByRole('table', { name: 'Exams' }).waitFor()
     await expect(page.locator('main[aria-busy]')).toHaveCount(0)
+    await expect(page).toHaveTitle(/Tärpistö/)
 
     const accessibilityScanResults = await new AxeBuilder({ page })
       .exclude('next-route-announcer')
