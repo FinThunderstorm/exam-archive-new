@@ -1,11 +1,11 @@
-FROM node:20.14.0-alpine AS deps
+FROM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS deps
 
 WORKDIR /usr/src/tarpisto
 
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
-FROM node:20.14.0-alpine AS base
+FROM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS base
 
 ENV PORT 9000
 ENV ENV production
