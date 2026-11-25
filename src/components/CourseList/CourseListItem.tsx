@@ -1,10 +1,8 @@
-import { format } from 'date-fns'
-import { fi as fiLocale } from 'date-fns/locale'
-
 import Link from 'next/link'
 import { FolderIcon, PencilSquareIcon } from '@heroicons/react/24/solid'
 
 import { urlForCourse } from '@lib/courses'
+import { formatDate } from '@lib/dates'
 import type { CourseListItem as CourseListItemType } from '@lib/types'
 
 interface CourseListItemProps {
@@ -40,13 +38,11 @@ const CourseListItem = ({ course, showManage }: CourseListItemProps) => {
         <time
           role="cell"
           className="list-row-date font-mono text-xs text-gray-600"
-          title={`Last modified on ${format(lastModified, 'yyyy-MM-dd', {
-            locale: fiLocale
-          })}`}
+          title={`Last modified on ${formatDate(lastModified)}`}
           dateTime={lastModified.toISOString()}
           data-test-id="last-modified-time"
         >
-          {format(lastModified, 'yyyy-MM-dd', { locale: fiLocale })}
+          {formatDate(lastModified)}
         </time>
       )}
       {showManage && (

@@ -1,5 +1,3 @@
-import classNames from 'classnames'
-
 const Input = ({
   name,
   title,
@@ -13,14 +11,10 @@ const Input = ({
   defaultValue?: string
   className?: string
 }) => {
-  const classes = classNames(
-    className,
-    'ring-3 ring-gray-800 focus:ring-gray-400 ring-inset p-3 my-2 box-border shadow-lg'
-  )
   return (
     <input
       type="text"
-      className={classes}
+      className={`${className ?? ''} my-2 box-border p-3 shadow-lg ring-3 ring-gray-800 ring-inset focus:ring-gray-400`}
       name={name}
       aria-label={title}
       title={title}

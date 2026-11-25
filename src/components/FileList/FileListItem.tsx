@@ -1,10 +1,9 @@
 import path from 'node:path'
-import { format } from 'date-fns'
-import { fi as fiLocale } from 'date-fns/locale'
 
 import Link from 'next/link'
 import { PencilSquareIcon } from '@heroicons/react/24/solid'
 
+import { formatDate } from '@lib/dates'
 import type { FileListItem as FileListItemType } from '@lib/types'
 
 import { iconForFile } from '@components/icons/File'
@@ -57,13 +56,11 @@ const FileListItem = ({ file, showManage }: FileListItemProps) => {
         <time
           role="cell"
           className="list-row-date font-mono text-xs text-gray-600"
-          title={`Uploaded on ${format(uploadDate, 'yyyy-MM-dd', {
-            locale: fiLocale
-          })}`}
+          title={`Uploaded on ${formatDate(uploadDate)}`}
           dateTime={uploadDate.toISOString()}
           data-test-id="upload-date-time"
         >
-          {format(uploadDate, 'yyyy-MM-dd', { locale: fiLocale })}
+          {formatDate(uploadDate)}
         </time>
       )}
       {showManage && (

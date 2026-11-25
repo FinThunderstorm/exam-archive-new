@@ -1,5 +1,4 @@
 import { expect } from '@playwright/test'
-import { format } from 'date-fns'
 import { test } from './fixtures'
 import type { CourseListItem, FileListItem } from '../lib/types'
 import { urlForCourse, urlForCourseListing } from '../lib/courses'
@@ -113,7 +112,9 @@ test.describe('courseList looks right', () => {
     await expect(manage).toBeVisible()
     await expect(manageIcon).toBeVisible()
 
-    await expect(lastModified).toHaveText(format(new Date(), 'yyyy-MM-dd'))
+    await expect(lastModified).toHaveText(
+      Temporal.Now.plainDateISO('Europe/Helsinki').toString()
+    )
 
     const courseId = (await page.getAttribute(
       `[data-course-name="Introduction to testing -${workerIndex}-"]`,

@@ -1,5 +1,3 @@
-import classNames from 'classnames'
-
 const Button = ({
   variant = 'primary',
   type,
@@ -25,11 +23,10 @@ const Button = ({
     text: 'bg-transparent text-gray-800 hover:underline hover:decoration-cyan-500'
   }
 
-  const classes = classNames(className, variants[variant])
   return (
     <button
       type={type}
-      className={classes}
+      className={`${className ?? ''} ${variants[variant]}`}
       name={name}
       aria-label={title}
       title={title}

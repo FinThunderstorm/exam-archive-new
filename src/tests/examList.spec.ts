@@ -1,5 +1,4 @@
 import { expect } from '@playwright/test'
-import { format } from 'date-fns'
 import { test } from './fixtures'
 import type { CourseListItem, FileListItem } from '../lib/types'
 import { urlForCourse } from '../lib/courses'
@@ -272,7 +271,9 @@ test.describe('FileList looks right', () => {
       'href',
       `/files/${documentExamId}/exam-document-${workerIndex}.txt`
     )
-    await expect(lastModified).toHaveText(format(new Date(), 'yyyy-MM-dd'))
+    await expect(lastModified).toHaveText(
+      Temporal.Now.plainDateISO('Europe/Helsinki').toString()
+    )
 
     const pdfRow = await fileList.getFileItemRowByName(
       `exam-pdf-${workerIndex}.pdf`
