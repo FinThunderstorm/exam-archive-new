@@ -7,11 +7,7 @@ const FileListItem = ({ file }: { file: AdminS3Object }) => {
   const Icon = iconForFile(mimeType)
 
   return (
-    <div
-      role="row"
-      className="admin-list-row py-2 hover:bg-slate-100"
-      key={[id, fileName, filePath].join('-')}
-    >
+    <div role="row" className="admin-list-row py-2 hover:bg-slate-100">
       <Icon
         role="cell"
         ariaHidden={true}

@@ -30,7 +30,6 @@ const FileListItem = ({ file, showManage }: FileListItemProps) => {
 
   return (
     <div
-      key={id}
       role="row"
       className="list-row py-2 hover:bg-slate-100"
       data-file-id={id}

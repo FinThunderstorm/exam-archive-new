@@ -27,7 +27,7 @@ const Page = async () => {
     >
       <ObjectListHeader />
       {objects.map(file => (
-        <ObjectListItem file={file} />
+        <ObjectListItem key={file.id} file={file} />
       ))}
     </div>
   )

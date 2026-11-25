@@ -43,6 +43,7 @@ const Page = async ({ params }: PageProps<'/courses/[slug]'>) => {
           {course.exams.length === 0 && <NotFound />}
           {course.exams.map(file => (
             <FileListItem
+              key={file.id}
               file={file}
               showManage={rights.remove || rights.rename}
             />
@@ -64,6 +65,7 @@ const Page = async ({ params }: PageProps<'/courses/[slug]'>) => {
           {course.notes.length === 0 && <NotFound />}
           {course.notes.map(file => (
             <FileListItem
+              key={file.id}
               file={file}
               showManage={rights.remove || rights.rename}
             />
@@ -85,6 +87,7 @@ const Page = async ({ params }: PageProps<'/courses/[slug]'>) => {
           {course.exercises.length === 0 && <NotFound />}
           {course.exercises.map(file => (
             <FileListItem
+              key={file.id}
               file={file}
               showManage={rights.remove || rights.rename}
             />
@@ -106,6 +109,7 @@ const Page = async ({ params }: PageProps<'/courses/[slug]'>) => {
           {course.others.length === 0 && <NotFound />}
           {course.others.map(file => (
             <FileListItem
+              key={file.id}
               file={file}
               showManage={rights.remove || rights.rename}
             />
