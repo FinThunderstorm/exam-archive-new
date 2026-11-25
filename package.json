@@ -10,7 +10,7 @@
     "build": "next build",
     "db:migrate": "knex migrate:latest",
     "db:seed": "knex seed:run",
-    "prettier": "prettier --write ./**/*.{ts,tsx,json,css}",
+    "lint": "biome check --write",
     "test": "playwright test",
     "test:install": "playwright install --with-deps",
     "test:update-screenshots": "playwright test --update-snapshots"
@@ -36,6 +36,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
+    "@biomejs/biome": "2.6.8",
     "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.6",
@@ -44,8 +45,6 @@
     "@types/react-dom": "19.3.0",
     "axe-html-reporter": "2.2.11",
     "postcss": "8.5.33",
-    "prettier": "3.10.1",
-    "prettier-plugin-tailwindcss": "0.8.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2"
   },
