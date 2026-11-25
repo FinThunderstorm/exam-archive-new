@@ -48,7 +48,6 @@ test.describe('frontpage of Tärpistö works', () => {
     await page.goto('/')
 
     const menuButton = page.getByRole('button', { name: 'Open menu' })
-
     await expect(menuButton).toBeVisible()
     await menuButton.click()
 
@@ -71,6 +70,14 @@ test.describe('frontpage of Tärpistö works', () => {
     await expect(signOutForm).toHaveAttribute('action', '/auth/signout')
     const signOutButton = signOutForm.getByText('sign out')
     await expect(signOutButton).toBeVisible()
+
+    await page.keyboard.press('Escape')
+    await expect(user).not.toBeVisible()
+
+    await menuButton.click()
+    await expect(user).toBeVisible()
+    await page.mouse.click(5, 300)
+    await expect(user).not.toBeVisible()
   })
 
   test('modal can be closed', async ({ page }) => {
