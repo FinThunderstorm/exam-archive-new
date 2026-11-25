@@ -1,5 +1,5 @@
-import { S3, S3ClientConfig } from '@aws-sdk/client-s3'
-import { AwsCredentialIdentity } from '@aws-sdk/types'
+import { S3, type S3ClientConfig } from '@aws-sdk/client-s3'
+import type { AwsCredentialIdentity } from '@aws-sdk/types'
 import config from '@lib/config'
 
 const s3Options: S3ClientConfig = {

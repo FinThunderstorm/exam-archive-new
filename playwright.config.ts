@@ -1,7 +1,7 @@
 import type { PlaywrightTestConfig } from '@playwright/test'
 import { devices } from '@playwright/test'
 
-const PORT = process.env.PORT ? parseInt(process.env.PORT) : 9010
+const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 9010
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -31,10 +31,10 @@ const config: PlaywrightTestConfig = {
     : [['html', { outputFolder: 'test-results/test-report' }]],
   shard: {
     current: process.env.PLAYWRIGHT_SHARD
-      ? parseInt(process.env.PLAYWRIGHT_SHARD as string)
+      ? parseInt(process.env.PLAYWRIGHT_SHARD as string, 10)
       : 1,
     total: process.env.PLAYWRIGHT_TOTAL_SHARDS
-      ? parseInt(process.env.PLAYWRIGHT_TOTAL_SHARDS as string)
+      ? parseInt(process.env.PLAYWRIGHT_TOTAL_SHARDS as string, 10)
       : 1
   },
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */

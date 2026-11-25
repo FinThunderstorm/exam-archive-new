@@ -4,10 +4,8 @@ import { validateRights } from '@services/tkoUserService'
 import { NextResponse } from 'next/server'
 
 export const GET = async (
-  req: Request,
-  {
-    params
-  }: RouteContext<'/api/files/[fileId]'>
+  _req: Request,
+  { params }: RouteContext<'/api/files/[fileId]'>
 ) => {
   try {
     const isRights = await validateRights('access')

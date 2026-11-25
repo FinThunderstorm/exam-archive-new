@@ -1,7 +1,12 @@
 import { encode } from 'next-auth/jwt'
-import { BrowserContext } from '@playwright/test'
+import type { BrowserContext } from '@playwright/test'
 import config from '@lib/config'
-import { UserMembership, UserRights, UserRole, AccessRight } from '@lib/types'
+import {
+  UserMembership,
+  type UserRights,
+  UserRole,
+  type AccessRight
+} from '@lib/types'
 
 const roleRights: {
   [role in UserRole]: { [right in AccessRight]: boolean }

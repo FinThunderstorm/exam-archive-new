@@ -1,6 +1,9 @@
-import { PutObjectCommand, PutObjectCommandInput } from '@aws-sdk/client-s3'
+import {
+  PutObjectCommand,
+  type PutObjectCommandInput
+} from '@aws-sdk/client-s3'
 import { create as contentDisposition } from 'content-disposition'
-import { randomUUID as uuidv4 } from 'crypto'
+import { randomUUID as uuidv4 } from 'node:crypto'
 import { transliterate } from 'transliteration'
 
 import { revalidatePath } from 'next/cache'
@@ -37,7 +40,7 @@ const UploadFiles = async ({ courseId }: UploadFileProps) => {
       .filter(entry => entry instanceof File)
       .map(entry => entry as File)
 
-    const uploadedFiles = await Promise.all(
+    await Promise.all(
       files.map(async file => {
         const originalFilename = file.name as string
         const contentType = file.type as string

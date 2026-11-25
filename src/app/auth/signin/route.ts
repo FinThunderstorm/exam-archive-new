@@ -2,7 +2,7 @@ import config from '@lib/config'
 
 export const dynamic = 'force-dynamic'
 
-export const GET = async (req: Request) => {
+export const GET = async () => {
   const csrfResponse = await fetch(`${config.NEXTAUTH_URL}/api/auth/csrf`, {
     headers: {
       'Content-Type': 'application/json'
@@ -17,7 +17,7 @@ export const GET = async (req: Request) => {
         'Content-Type': 'application/x-www-form-urlencoded',
         Cookie: csrfResponse.headers
           .getSetCookie()
-          .reduce((prev, next) => prev + next.split(';')[0] + '; ', '')
+          .reduce((prev, next) => `${prev}${next.split(';')[0]}; `, '')
       },
       body: `csrfToken=${csrf.csrfToken}&callbackUrl=${config.NEXTAUTH_URL}&json=true`,
       method: 'POST'

@@ -23,7 +23,7 @@ const DeleteCourse = async ({ courseId, courseName }: DeleteCourseProps) => {
 
       const courseId = parseInt(formData.get('courseId') as string, 10) // TODO: make better type check
 
-      const deletedCourse = await deleteCourse(courseId)
+      await deleteCourse(courseId)
     } catch (e) {
       console.error(e)
       return

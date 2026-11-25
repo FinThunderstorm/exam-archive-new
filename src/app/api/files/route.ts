@@ -1,8 +1,8 @@
 import { getAllFiles } from '@services/archive'
 import { validateRights } from '@services/tkoUserService'
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
 
-export const GET = async (req: NextRequest) => {
+export const GET = async () => {
   try {
     const isRights = await validateRights('access')
     if (!isRights) {

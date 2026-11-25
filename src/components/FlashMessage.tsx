@@ -18,6 +18,6 @@ const FlashMessage = ({ flash }: { flash: FlashMessage }) => {
 }
 
 const FlashContainer = ({ flash }: { flash: FlashMessage }) =>
-  flash && flash.msg ? <FlashMessage flash={flash} /> : null
+  flash?.msg ? <FlashMessage flash={flash} /> : null
 
 export default FlashContainer

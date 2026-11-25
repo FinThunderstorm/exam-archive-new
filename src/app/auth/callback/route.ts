@@ -1,6 +1,3 @@
-import { redirect } from 'next/navigation'
-import { NextResponse } from 'next/server'
-
-export const GET = async (req: Request) => {
+export const GET = async () => {
   return new Response(null, { status: 404 })
 }

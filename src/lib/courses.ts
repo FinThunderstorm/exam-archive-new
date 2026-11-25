@@ -5,7 +5,7 @@ export const slugifyCourseName = (courseName: string) => {
   return slugify(courseName.replace(/c\+\+/i, 'cpp'), {
     lower: true,
     replacement: '-',
-    remove: /[^\w\d \-]/g
+    remove: /[^\w\d -]/g
   })
 }
 export const urlForCourseListing = () => '/'

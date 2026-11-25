@@ -6,7 +6,7 @@ export const metadata = {
   description: 'The TKO-äly ry exam archive'
 }
 
-const Error = ({ error, reset }: { error: Error; reset: () => void }) => {
+const ErrorPage = ({ error, reset }: { error: Error; reset: () => void }) => {
   useEffect(() => {
     console.error('Error:', error)
   }, [error])
@@ -21,6 +21,7 @@ const Error = ({ error, reset }: { error: Error; reset: () => void }) => {
           Something went wrong!
         </h2>
         <button
+          type="button"
           className="box-border bg-gray-800 p-3 font-serif text-white lowercase shadow-lg ring-inset hover:bg-gray-600 focus:ring-3 focus:ring-gray-400"
           onClick={() => reset()}
         >
@@ -31,4 +32,4 @@ const Error = ({ error, reset }: { error: Error; reset: () => void }) => {
   )
 }
 
-export default Error
+export default ErrorPage

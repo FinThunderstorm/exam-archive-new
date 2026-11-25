@@ -1,7 +1,7 @@
-import { UserRole, UserMembership, AccessRight } from '@lib/types'
+import { UserRole, UserMembership, type AccessRight } from '@lib/types'
 import { getServerSession } from 'next-auth'
 import { redirect } from 'next/navigation'
-import { AuthOptions } from 'next-auth'
+import type { AuthOptions } from 'next-auth'
 import config from '@lib/config'
 
 export const authConfig: AuthOptions = {
@@ -94,7 +94,7 @@ export const roleRights: {
 export const getSessionUser = async () => {
   const session = await getServerSession(authConfig)
 
-  if (!session || !session.user) {
+  if (!session?.user) {
     if (config.APP_ENV === 'development' || config.APP_ENV === 'test') {
       return {
         id: 1,

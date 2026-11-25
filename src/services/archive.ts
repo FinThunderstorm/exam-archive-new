@@ -1,15 +1,15 @@
 import { dbPool } from '@lib/db'
 import {
-  Course,
-  CourseListItem,
-  CourseInfo,
-  CourseId,
-  FileId,
-  File,
+  type Course,
+  type CourseListItem,
+  type CourseInfo,
+  type CourseId,
+  type FileId,
+  type File,
   CourseLI,
   FileLI,
-  CreateFile,
-  CreateCourse,
+  type CreateFile,
+  type CreateCourse,
   Count,
   FileInfo
 } from '@lib/types'

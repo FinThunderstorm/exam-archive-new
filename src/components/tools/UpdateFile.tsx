@@ -73,7 +73,7 @@ const UpdateFile = async ({
         }),
         MetadataDirective: 'REPLACE'
       })
-    } catch (e) {
+    } catch {
       // s3 failed! revert!
       await updateFile(fileId, type, currentName)
       return

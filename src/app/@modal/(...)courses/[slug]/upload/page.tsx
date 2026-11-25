@@ -25,6 +25,7 @@ const Page = async ({ params }: PageProps<'/courses/[slug]/upload'>) => {
   return (
     <Modal title={`Upload files to "${course.name}"`}>
       <div
+        role="group"
         aria-label={`Upload files to "${course.name}"`}
         className="flex flex-col gap-8"
         data-course-id={course.id}

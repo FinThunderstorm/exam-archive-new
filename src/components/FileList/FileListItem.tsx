@@ -1,4 +1,4 @@
-import path from 'path'
+import path from 'node:path'
 import { format } from 'date-fns'
 import { fi as fiLocale } from 'date-fns/locale'
 

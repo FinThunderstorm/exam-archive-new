@@ -1,11 +1,10 @@
-import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 
 const LogoutParams = z.object({ mode: z.literal('out') })
 
 export const GET = async (
-  req: Request,
+  _req: Request,
   { params }: RouteContext<'/auth/callback/[mode]'>
 ) => {
   if (LogoutParams.safeParse(await params).success) {

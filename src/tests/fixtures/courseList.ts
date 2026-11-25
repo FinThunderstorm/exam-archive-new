@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test'
+import type { Page, Locator } from '@playwright/test'
 import {
   urlForCourseListing,
   slugifyCourseName,
@@ -30,14 +30,14 @@ export class CourseList {
 
   async gotoCourseCreation() {
     await this.page.goto(urlForCourseCreation())
-    await this.page.waitForURL(new RegExp('create'))
+    await this.page.waitForURL(/create/)
   }
 
   async gotoCourseCreationModal() {
     await this.goto()
     const link = await this.page.getByRole('link', { name: `create` })
     await link.click()
-    await this.page.waitForURL(new RegExp('create'))
+    await this.page.waitForURL(/create/)
   }
 
   async gotoCourseById(courseId: number) {
@@ -70,7 +70,9 @@ export class CourseList {
     await this.goto()
     const row = await this.getCourseItemRowByName(courseName)
     const courseId = (await row.getAttribute('data-course-id')) as string
-    await this.page.goto(urlForCourseManagement(parseInt(courseId), courseName))
+    await this.page.goto(
+      urlForCourseManagement(parseInt(courseId, 10), courseName)
+    )
     const slug = slugifyCourseName(courseName)
     await this.page.waitForURL(new RegExp(slug))
   }

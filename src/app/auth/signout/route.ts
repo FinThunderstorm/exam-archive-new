@@ -3,7 +3,7 @@ import { cookies } from 'next/headers'
 
 export const dynamic = 'force-dynamic'
 
-export const POST = async (req: Request) => {
+export const POST = async () => {
   const cookiesIn = await cookies()
 
   const csrfResponse = await fetch(`${config.NEXTAUTH_URL}/api/auth/csrf`, {

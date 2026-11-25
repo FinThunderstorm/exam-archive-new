@@ -19,6 +19,11 @@ function main() {
 
     npm_ci
 
+    echo "::group::Lint and typecheck"
+    npx biome check
+    npx tsc --noEmit
+    echo "::endgroup::"
+
     echo "::group::Installing test tooling"
     npm run test:install
     echo "::endgroup::"

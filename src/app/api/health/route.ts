@@ -4,7 +4,7 @@ import { testConnection } from '@lib/db'
 
 export const dynamic = 'force-dynamic'
 
-export const GET = async (req: Request) => {
+export const GET = async () => {
   try {
     testConnection()
     return new NextResponse('Health check ok', { status: 200 })

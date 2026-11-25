@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test'
 import { format } from 'date-fns'
 import { test } from './fixtures'
-import { CourseListItem, FileListItem } from '../lib/types'
+import type { CourseListItem, FileListItem } from '../lib/types'
 import { urlForCourse, urlForCourseListing } from '../lib/courses'
 
 test.describe('courseList looks right', () => {
@@ -79,11 +79,7 @@ test.describe('courseList looks right', () => {
     await expect(heading).toBeVisible()
   })
 
-  test('courselisting headers are correct', async ({
-    courseList,
-    page,
-    isMobile
-  }) => {
+  test('courselisting headers are correct', async ({ courseList, page }) => {
     await courseList.goto()
 
     const headers = page.getByRole('row', {
@@ -92,7 +88,7 @@ test.describe('courseList looks right', () => {
     await expect(headers).toBeVisible()
   })
 
-  test('courselisting row is correct', async ({ courseList, page, isMobile }, {
+  test('courselisting row is correct', async ({ courseList, page }, {
     workerIndex
   }) => {
     await courseList.goto()
@@ -127,14 +123,14 @@ test.describe('courseList looks right', () => {
     await expect(name).toHaveAttribute(
       'href',
       `${urlForCourse(
-        parseInt(courseId),
+        parseInt(courseId, 10),
         `Introduction to testing -${workerIndex}-`
       )}`
     )
     await expect(manage).toHaveAttribute(
       'href',
       `${urlForCourse(
-        parseInt(courseId),
+        parseInt(courseId, 10),
         `Introduction to testing -${workerIndex}-`
       )}/manage`
     )
@@ -316,7 +312,7 @@ test.describe('courselisting functions works', () => {
     // await expect(success).toBeVisible()
   })
 
-  test('rename course via modal works', async ({ page, courseList, fileList }, {
+  test('rename course via modal works', async ({ page, courseList }, {
     testId
   }) => {
     await courseList.gotoCourseManagementModalByName(
@@ -357,9 +353,7 @@ test.describe('courselisting functions works', () => {
     // await expect(success).toBeVisible()
   })
 
-  test('rename course works', async ({ page, courseList, fileList }, {
-    testId
-  }) => {
+  test('rename course works', async ({ page, courseList }, { testId }) => {
     await courseList.gotoCourseManagementByName(
       `Introduction to testing ${testId}`
     )

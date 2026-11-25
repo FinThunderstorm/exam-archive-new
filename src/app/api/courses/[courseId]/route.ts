@@ -4,7 +4,7 @@ import { validateRights } from '@services/tkoUserService'
 import { NextResponse } from 'next/server'
 
 export const GET = async (
-  req: Request,
+  _req: Request,
   { params }: RouteContext<'/api/courses/[courseId]'>
 ) => {
   try {

@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test'
+import type { Page, Locator } from '@playwright/test'
 import {
   urlForCourse,
   urlForCourseListing,
@@ -38,13 +38,13 @@ export class FileList {
       .locator(`[data-course-name="${courseName}"]`)
       .first()
       .getAttribute('data-course-id')) as string
-    await this.page.goto(urlForFileUpload(parseInt(courseId), courseName))
+    await this.page.goto(urlForFileUpload(parseInt(courseId, 10), courseName))
   }
 
   async openUploadModal() {
     const link = await this.page.getByRole('link', { name: 'upload' })
     await link.click()
-    await this.page.waitForURL(new RegExp('upload'))
+    await this.page.waitForURL(/upload/)
   }
 
   async gotoFileManagement(fileId: number, fileName: string) {
@@ -56,14 +56,14 @@ export class FileList {
     const fileName = (await row.getAttribute('data-file-name')) as string
     const link = await row.getByTitle(`Manage "${fileName}"`)
     await link.click()
-    await this.page.waitForURL(new RegExp('manage'))
+    await this.page.waitForURL(/manage/)
   }
 
   async openFileManagementModalByName(fileName: string) {
     const row = await this.getFileItemRowByName(fileName)
     const link = await row.getByTitle(`Manage "${fileName}"`)
     await link.click()
-    await this.page.waitForURL(new RegExp('manage'))
+    await this.page.waitForURL(/manage/)
   }
 
   async uploadFile(fileName: string) {

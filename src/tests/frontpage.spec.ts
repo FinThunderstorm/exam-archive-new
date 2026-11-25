@@ -1,7 +1,7 @@
 import { encode } from 'next-auth/jwt'
 import { test, expect } from '@playwright/test'
 import config from '@lib/config'
-import { UserMembership, UserRole } from '@lib/types'
+import type { UserMembership, UserRole } from '@lib/types'
 
 test.describe('frontpage of Tärpistö works', () => {
   test.beforeEach(async ({ page, context }) => {
@@ -30,7 +30,7 @@ test.describe('frontpage of Tärpistö works', () => {
     await page.goto('/')
   })
 
-  test('header is right', async ({ page, context }) => {
+  test('header is right', async ({ page }) => {
     await page.goto('/')
 
     await expect(page).toHaveTitle(/Tärpistö - TKO-äly ry/)

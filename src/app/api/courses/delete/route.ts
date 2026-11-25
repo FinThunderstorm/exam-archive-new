@@ -5,7 +5,7 @@ import {
   CannotDeleteError
 } from '@services/archive'
 import { validateRights } from '@services/tkoUserService'
-import { NextRequest, NextResponse } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
 
 const DeleteCourseBody = z
   .object({
@@ -28,7 +28,7 @@ export const POST = async (req: NextRequest) => {
     const body = await req.json()
 
     const courseId = DeleteCourseBody.parse(body)
-    const deletedCourse = await deleteCourse(courseId)
+    await deleteCourse(courseId)
 
     return NextResponse.json({ ok: true })
   } catch (e) {

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { urlForCourse } from './courses'
 import { fileDownloadUrl } from './files'
-import { DefaultUser } from 'next-auth'
+import type { DefaultUser } from 'next-auth'
 
 export type CourseId = number
 

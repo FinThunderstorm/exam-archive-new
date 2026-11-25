@@ -2,7 +2,7 @@ import { getCourseListing } from '@services/archive'
 import { validateRights } from '@services/tkoUserService'
 import { NextResponse } from 'next/server'
 
-export const GET = async (req: Request) => {
+export const GET = async () => {
   try {
     const isRights = await validateRights('access')
     if (!isRights) {

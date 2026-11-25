@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 import { findCourseByFileId, deleteFile } from '@services/archive'
 import { validateRights } from '@services/tkoUserService'
-import { NextRequest, NextResponse } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
 
 const DeleteFileBody = z
   .object({

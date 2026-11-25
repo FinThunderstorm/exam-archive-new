@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { create as contentDisposition } from 'content-disposition'
 import { transliterate } from 'transliteration'

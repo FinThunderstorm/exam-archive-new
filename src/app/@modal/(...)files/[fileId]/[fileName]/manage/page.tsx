@@ -28,6 +28,7 @@ const Page = async ({
   return (
     <Modal title={`Manage file "${file.fileName}"`}>
       <div
+        role="group"
         aria-label={`Manage file "${file.fileName}"`}
         className="flex flex-col gap-8"
       >

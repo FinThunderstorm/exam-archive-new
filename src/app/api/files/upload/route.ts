@@ -1,7 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { PutObjectCommand, PutObjectCommandInput } from '@aws-sdk/client-s3'
+import { type NextRequest, NextResponse } from 'next/server'
+import {
+  PutObjectCommand,
+  type PutObjectCommandInput
+} from '@aws-sdk/client-s3'
 import { create as contentDisposition } from 'content-disposition'
-import { randomUUID as uuidv4 } from 'crypto'
+import { randomUUID as uuidv4 } from 'node:crypto'
 import { transliterate } from 'transliteration'
 
 import { getCourseInfo, createFile } from '@services/archive'

@@ -43,7 +43,11 @@
   },
   "linter": {
     "rules": {
-      "preset": "none",
+      "preset": "recommended",
+      "a11y": {
+        "useSemanticElements": "off",
+        "useFocusableInteractive": "off"
+      },
       "correctness": {
         "useJsxKeyInIterable": "error"
       },

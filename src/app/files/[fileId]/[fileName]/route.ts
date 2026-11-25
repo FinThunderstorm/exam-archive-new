@@ -8,7 +8,7 @@ import { validateRights } from '@services/tkoUserService'
 import { verifyFileName } from '@lib/files'
 
 export const GET = async (
-  req: Request,
+  _req: Request,
   { params }: RouteContext<'/files/[fileId]/[fileName]'>
 ) => {
   const isRights = await validateRights('access')
@@ -35,7 +35,7 @@ export const GET = async (
     Key: file.filePath
   })
 
-  if (!stream || !stream.Body) {
+  if (!stream?.Body) {
     return new NextResponse('404 File not found', { status: 404 })
   }
 

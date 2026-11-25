@@ -46,7 +46,7 @@ const RenameCourse = async ({ currentName, courseId }: RenameCourseProps) => {
       return
     }
 
-    const renamedCourse = await renameCourse(course.id, body.data)
+    await renameCourse(course.id, body.data)
 
     revalidatePath('/', 'layout')
     redirect(urlForCourseListing())

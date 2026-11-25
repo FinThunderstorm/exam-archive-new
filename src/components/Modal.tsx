@@ -1,5 +1,5 @@
 'use client'
-import React from 'react'
+import type React from 'react'
 
 import { useRouter } from 'next/navigation'
 import { XCircleIcon } from '@heroicons/react/24/outline'
@@ -28,7 +28,7 @@ const Modal = ({
             <h2 className="font-serif text-4xl font-extrabold text-gray-800">
               {title}
             </h2>
-            <button onClick={() => router.back()}>
+            <button type="button" onClick={() => router.back()}>
               <XCircleIcon className="h-8 w-8 shrink-0" />
               <p className="sr-only">Close</p>
             </button>

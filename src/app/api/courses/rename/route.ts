@@ -5,7 +5,7 @@ import {
   findCourseByName
 } from '@services/archive'
 import { validateRights } from '@services/tkoUserService'
-import { NextRequest, NextResponse } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
 
 const RenameCourseBody = z.object({
   courseId: z.number(),
