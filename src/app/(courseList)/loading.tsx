@@ -12,17 +12,17 @@ const Loading = async () => {
       aria-label="Loading courses..."
       className="list-container divide-y pb-5"
     >
-        <CourseListHeader showManage={rights.rename || rights.remove} />
-        <LoadingItem showManage={rights.rename || rights.remove} />
-        <LoadingItem showManage={rights.rename || rights.remove} />
-        <LoadingItem showManage={rights.rename || rights.remove} />
-        <LoadingItem showManage={rights.rename || rights.remove} />
-        <LoadingItem showManage={rights.rename || rights.remove} />
-        <LoadingItem showManage={rights.rename || rights.remove} />
-        <LoadingItem showManage={rights.rename || rights.remove} />
-        <LoadingItem showManage={rights.rename || rights.remove} />
-        <LoadingItem showManage={rights.rename || rights.remove} />
-        <LoadingItem showManage={rights.rename || rights.remove} />
+      <CourseListHeader showManage={rights.rename || rights.remove} />
+      <LoadingItem showManage={rights.rename || rights.remove} />
+      <LoadingItem showManage={rights.rename || rights.remove} />
+      <LoadingItem showManage={rights.rename || rights.remove} />
+      <LoadingItem showManage={rights.rename || rights.remove} />
+      <LoadingItem showManage={rights.rename || rights.remove} />
+      <LoadingItem showManage={rights.rename || rights.remove} />
+      <LoadingItem showManage={rights.rename || rights.remove} />
+      <LoadingItem showManage={rights.rename || rights.remove} />
+      <LoadingItem showManage={rights.rename || rights.remove} />
+      <LoadingItem showManage={rights.rename || rights.remove} />
     </main>
   )
 }

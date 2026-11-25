@@ -90,7 +90,7 @@ const UploadFiles = async ({ courseId }: UploadFileProps) => {
       <div className="flex flex-col gap-2">
         <h3
           id="uploadFilesTitle"
-          className="font-serif text-xl font-bold leading-tight"
+          className="font-serif text-xl leading-tight font-bold"
         >
           Upload a new file here
         </h3>
@@ -99,7 +99,7 @@ const UploadFiles = async ({ courseId }: UploadFileProps) => {
           <select
             id="type"
             name="type"
-            className="my-2 box-border w-full p-3 shadow-lg ring ring-inset ring-gray-800 focus:ring-gray-400 lg:w-1/2"
+            className="my-2 box-border w-full p-3 shadow-lg ring-3 ring-gray-800 ring-inset focus:ring-gray-400 lg:w-1/2"
           >
             <option value="exam">Exam</option>
             <option value="notes">Lecture notes</option>
@@ -114,7 +114,7 @@ const UploadFiles = async ({ courseId }: UploadFileProps) => {
           aria-label="Select files to upload"
           title="Select files to upload"
           multiple
-          className="my-2 box-border file:box-border file:cursor-pointer file:border-0 file:bg-transparent file:p-3 file:font-serif file:lowercase file:text-gray-800 file:shadow-lg file:ring file:ring-inset file:ring-gray-800 hover:file:bg-gray-600 hover:file:text-white focus:file:ring-gray-400"
+          className="my-2 box-border file:box-border file:cursor-pointer file:border-0 file:bg-transparent file:p-3 file:font-serif file:text-gray-800 file:lowercase file:shadow-lg file:ring-3 file:ring-gray-800 file:ring-inset file:hover:bg-gray-600 file:hover:text-white file:focus:ring-gray-400"
         />
         <input hidden name="courseId" defaultValue={courseId} />
         <Button

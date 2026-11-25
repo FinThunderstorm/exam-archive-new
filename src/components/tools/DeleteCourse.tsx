@@ -43,7 +43,7 @@ const DeleteCourse = async ({ courseId, courseName }: DeleteCourseProps) => {
       <div className="flex flex-col gap-2">
         <h3
           id="deleteCourseTitle"
-          className="font-serif text-xl font-bold leading-tight"
+          className="font-serif text-xl leading-tight font-bold"
         >
           Delete course
         </h3>

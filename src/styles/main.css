@@ -1,7 +1,27 @@
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
-@import 'tailwindcss/variants';
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: var(--font-anybody);
+  --font-sans: var(--font-josefinSans);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 @media screen and (min-width: 640px) {
   .header-container {
@@ -11,8 +31,8 @@
     display: grid;
     grid-template-columns: [begin name-start] auto [name-end search-start] 1fr [search-end menu-start] auto [menu-end end];
     grid-template-rows: [begin name-start search-start menu-start] auto [name-end search-end menu-end end];
-    column-gap: theme('spacing.16');
-    padding: theme('spacing.2');
+    column-gap: --spacing(16);
+    padding: --spacing(2);
   }
 
   .list-container {
@@ -21,7 +41,7 @@
     display: grid;
     grid-template-columns: [begin icon-start] min-content [icon-end name-start empty-start] auto [name-end date-start] min-content [date-end manage-start] min-content [manage-end empty-end end];
     grid-auto-rows: auto;
-    column-gap: theme('spacing.4');
+    column-gap: --spacing(4);
   }
 
   .list-row {
@@ -44,10 +64,10 @@
     display: grid;
     grid-template-columns: [begin name-start email-start tkoaly-start] auto [tkoaly-end privacy-start] auto [privacy-end sourcecode-start] auto [sourcecode-end fuksiwiki-start] auto [name-end email-end fuksiwiki-end end];
     grid-template-rows: [begin name-start] auto [name-end email-start] auto [email-end tkoaly-start privacy-start sourcecode-start fuksiwiki-start] auto [tkoaly-end privacy-end sourcecode-end fuksiwiki-end end];
-    column-gap: theme('spacing.4');
-    row-gap: theme('spacing.2');
-    padding-top: theme('spacing.5');
-    padding-bottom: theme('spacing.5');
+    column-gap: --spacing(4);
+    row-gap: --spacing(2);
+    padding-top: --spacing(5);
+    padding-bottom: --spacing(5);
   }
 
   .navigation-container {
@@ -56,8 +76,8 @@
     display: grid;
     grid-template-columns: [begin back-start] min-content [back-end title-start] auto [title-end actions-start] auto [actions-end end];
     grid-template-rows: [begin back-start title-start actions-start] auto [back-end title-end actions-end end];
-    padding-top: theme('spacing.2');
-    padding-bottom: theme('spacing.2');
+    padding-top: --spacing(2);
+    padding-bottom: --spacing(2);
     justify-items: space-between;
     align-items: center;
   }
@@ -70,13 +90,13 @@
     display: grid;
     justify-self: stretch;
     grid-template-columns: [begin name-start search-start] auto [name-end menu-start] auto [menu-end search-end end];
-    // Rows below commented out and replaced with no search as not implmented yet and commented out in header
-    // grid-template-rows: [begin name-start menu-start] auto [name-end menu-end search-start] min-content [search-end end];
+    /* Rows below commented out and replaced with no search as not implmented yet and commented out in header */
+    /* grid-template-rows: [begin name-start menu-start] auto [name-end menu-end search-start] min-content [search-end end]; */
     grid-template-rows: [begin name-start menu-start] auto [name-end menu-end end];
     justify-content: space-between;
-    row-gap: theme('spacing.4');
-    column-gap: theme('spacing.16');
-    padding: theme('spacing.2');
+    row-gap: --spacing(4);
+    column-gap: --spacing(16);
+    padding: --spacing(2);
   }
 
   .navigation-container {
@@ -85,9 +105,9 @@
     display: grid;
     grid-template-columns: [begin back-start actions-start] min-content [back-end title-start] auto [title-end actions-end end];
     grid-template-rows: [begin back-start title-start] auto [back-end title-end actions-start] auto [actions-end end];
-    row-gap: theme('spacing.2');
-    padding-top: theme('spacing.2');
-    padding-bottom: theme('spacing.2');
+    row-gap: --spacing(2);
+    padding-top: --spacing(2);
+    padding-bottom: --spacing(2);
     justify-items: space-between;
     align-items: center;
   }
@@ -96,7 +116,7 @@
     display: grid;
     grid-template-columns: [begin icon-start] auto [icon-end name-start date-start empty-start] 6fr [name-end date-end manage-start] auto [manage-end empty-end end];
     grid-auto-rows: auto;
-    column-gap: theme('spacing.4');
+    column-gap: --spacing(4);
   }
 
   .list-row {
@@ -119,15 +139,15 @@
     display: grid;
     grid-template-columns: [begin name-start email-start tkoaly-start privacy-start sourcecode-start fuksiwiki-start] auto [name-end email-end tkoaly-end privacy-end sourcecode-end fuksiwiki-end end];
     grid-template-rows: [begin name-start] auto [name-end email-start] auto [email-end tkoaly-start] auto [tkoaly-end privacy-start] auto [privacy-end sourcecode-start] auto [sourcecode-end fuksiwiki-start] auto [fuksiwiki-end end];
-    column-gap: theme('spacing.2');
-    row-gap: theme('spacing.1');
+    column-gap: --spacing(2);
+    row-gap: --spacing(1);
   }
 
   .footer-email {
-    border-top: 1px solid theme('colors.white');
-    border-bottom: 1px solid theme('colors.white');
-    padding-top: theme('spacing.2');
-    padding-bottom: theme('spacing.2');
+    border-top: 1px solid var(--color-white);
+    border-bottom: 1px solid var(--color-white);
+    padding-top: --spacing(2);
+    padding-bottom: --spacing(2);
   }
 }
 
@@ -146,12 +166,12 @@
   display: grid;
   grid-template-columns: [begin navigation-start content-start] auto [navigation-end content-end end];
   grid-template-rows: [begin navigation-start] auto [navigation-end content-start] auto [content-end end];
-  row-gap: theme('spacing.4');
-  column-gap: theme('spacing.16');
-  padding: theme('spacing.4');
-  margin-bottom: theme('spacing.10');
+  row-gap: --spacing(4);
+  column-gap: --spacing(16);
+  padding: --spacing(4);
+  margin-bottom: --spacing(10);
   width: 100%;
-  max-width: theme('screens.lg');
+  max-width: var(--breakpoint-lg);
 }
 
 .content-container {
@@ -165,7 +185,7 @@
   display: grid;
   grid-template-columns: [begin icon-start] auto [icon-end id-start empty-start] auto [id-end filename-start] auto [filename-end filepath-start] auto [filepath-end empty-end end];
   grid-auto-rows: auto;
-  column-gap: theme('spacing.4');
+  column-gap: --spacing(4);
 }
 
 .admin-list-row {
@@ -204,8 +224,8 @@
 .navigation-title {
   grid-column: title-start / title-end;
   grid-row: title-start / title-end;
-  margin-left: theme('spacing.2');
-  margin-right: theme('spacing.2');
+  margin-left: --spacing(2);
+  margin-right: --spacing(2);
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -213,8 +233,8 @@
 .navigation-actions {
   grid-column: actions-start / actions-end;
   grid-row: actions-start / actions-end;
-  margin-left: theme('spacing.2');
-  margin-right: theme('spacing.2');
+  margin-left: --spacing(2);
+  margin-right: --spacing(2);
   display: flex;
   flex-direction: row;
   justify-content: flex-end;
@@ -280,8 +300,8 @@
   text-align: center;
   display: flex;
   flex-direction: column;
-  padding-top: theme('spacing.2');
-  padding-bottom: theme('spacing.2');
+  padding-top: --spacing(2);
+  padding-bottom: --spacing(2);
 }
 
 .footer-email {
@@ -295,30 +315,30 @@
   grid-column: tkoaly-start / tkoaly-end;
   grid-row: tkoaly-start / tkoaly-end;
   text-align: center;
-  padding-top: theme('spacing.2');
-  padding-bottom: theme('spacing.2');
+  padding-top: --spacing(2);
+  padding-bottom: --spacing(2);
 }
 
 .footer-privacy {
   grid-column: privacy-start / privacy-end;
   grid-row: privacy-start / privacy-end;
   text-align: center;
-  padding-top: theme('spacing.2');
-  padding-bottom: theme('spacing.2');
+  padding-top: --spacing(2);
+  padding-bottom: --spacing(2);
 }
 
 .footer-sourcecode {
   grid-column: sourcecode-start / sourcecode-end;
   grid-row: sourcecode-start / sourcecode-end;
   text-align: center;
-  padding-top: theme('spacing.2');
-  padding-bottom: theme('spacing.2');
+  padding-top: --spacing(2);
+  padding-bottom: --spacing(2);
 }
 
 .footer-fuksiwiki {
   grid-column: fuksiwiki-start / fuksiwiki-end;
   grid-row: fuksiwiki-start / fuksiwiki-end;
   text-align: center;
-  padding-top: theme('spacing.2');
-  padding-bottom: theme('spacing.2');
+  padding-top: --spacing(2);
+  padding-bottom: --spacing(2);
 }

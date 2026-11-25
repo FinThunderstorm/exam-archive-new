@@ -94,7 +94,7 @@ const UpdateFile = async ({
       <div className="flex flex-col gap-2">
         <h3
           id="updateFileTitle"
-          className="font-serif text-xl font-bold leading-tight"
+          className="font-serif text-xl leading-tight font-bold"
         >
           Manage file
         </h3>
@@ -112,7 +112,7 @@ const UpdateFile = async ({
           <select
             id="type"
             name="type"
-            className="my-2 box-border w-full bg-transparent p-3 shadow-lg ring ring-inset ring-gray-800 focus:ring-gray-400 lg:w-1/2"
+            className="my-2 box-border w-full bg-transparent p-3 shadow-lg ring-3 ring-gray-800 ring-inset focus:ring-gray-400 lg:w-1/2"
             defaultValue={currentType}
           >
             <option value="exam">Exam</option>

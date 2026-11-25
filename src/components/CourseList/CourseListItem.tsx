@@ -55,7 +55,7 @@ const CourseListItem = ({ course, showManage }: CourseListItemProps) => {
             aria-label={`Manage course "${name}"`}
             title={`Manage course "${name}"`}
             href={`${urlForCourse(id, name)}/manage`}
-            className="mx-2 flex w-10 flex-row bg-gray-800 px-3 py-1 font-serif lowercase text-white ring-inset hover:bg-gray-600 focus:ring focus:ring-gray-400"
+            className="mx-2 flex w-10 flex-row bg-gray-800 px-3 py-1 font-serif text-white lowercase ring-inset hover:bg-gray-600 focus:ring-3 focus:ring-gray-400"
           >
             <PencilSquareIcon className="h-4 w-4 self-center" />{' '}
             <span className="sr-only">{`Manage course "${name}"`}</span>

@@ -19,7 +19,7 @@ const Header = async () => {
     <header className="header-container box-border bg-yellow-500 transition-all">
       <Link href="/" className="header-name">
         <Image src={TkoAlyLogo} alt="TKO-äly logo" className="me-4 h-14 w-14" />
-        <h1 className="font-serif text-2xl font-extrabold uppercase text-gray-800">
+        <h1 className="font-serif text-2xl font-extrabold text-gray-800 uppercase">
           Tärpistö
         </h1>
       </Link>
@@ -28,7 +28,7 @@ const Header = async () => {
         <MagnifyingGlassIcon className="mx-2 h-7 w-7 shrink-0 stroke-gray-800" />
         <input
           type="text"
-          className="mb-2 mt-2 box-border w-full bg-transparent text-gray-800  outline-none placeholder:text-gray-800"
+          className="mb-2 mt-2 box-border w-full bg-transparent text-gray-800  outline-hidden placeholder:text-gray-800"
           name="search"
           aria-label="Search from Tärpistö..."
           title="Search from Tärpistö..."

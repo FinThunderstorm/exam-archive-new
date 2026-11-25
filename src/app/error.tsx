@@ -17,11 +17,11 @@ const Error = ({ error, reset }: { error: Error; reset: () => void }) => {
         role="alert"
         className="m-5 flex flex-col items-center gap-4 bg-gray-50 px-20 py-10"
       >
-        <h2 className="mx-1 my-2 shrink font-serif text-3xl font-extrabold leading-tight">
+        <h2 className="mx-1 my-2 shrink font-serif text-3xl leading-tight font-extrabold">
           Something went wrong!
         </h2>
         <button
-          className="box-border bg-gray-800 p-3 font-serif lowercase text-white shadow-lg ring-inset hover:bg-gray-600 focus:ring focus:ring-gray-400"
+          className="box-border bg-gray-800 p-3 font-serif text-white lowercase shadow-lg ring-inset hover:bg-gray-600 focus:ring-3 focus:ring-gray-400"
           onClick={() => reset()}
         >
           Try again

@@ -15,7 +15,7 @@ const Layout = async ({ children }: { children: React.ReactNode }) => {
       <ListingNavigation title="Courses">
         <Link
           href={'/courses/create'}
-          className="box-border bg-transparent p-3 font-serif lowercase text-gray-800 shadow-lg ring ring-inset ring-gray-800 hover:bg-gray-600 hover:text-white focus:ring-gray-400"
+          className="box-border bg-transparent p-3 font-serif text-gray-800 lowercase shadow-lg ring-3 ring-gray-800 ring-inset hover:bg-gray-600 hover:text-white focus:ring-gray-400"
         >
           create
         </Link>

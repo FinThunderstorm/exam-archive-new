@@ -15,7 +15,7 @@ const Input = ({
 }) => {
   const classes = classNames(
     className,
-    'ring ring-gray-800 focus:ring-gray-400 ring-inset p-3 my-2 box-border shadow-lg'
+    'ring-3 ring-gray-800 focus:ring-gray-400 ring-inset p-3 my-2 box-border shadow-lg'
   )
   return (
     <input

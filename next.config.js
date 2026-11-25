@@ -1,5 +1,4 @@
 /** @type {import('next').NextConfig} */
-const path = require('path')
 
 const csp =
   process.env.NODE_ENV === 'development'
@@ -14,9 +13,6 @@ const nextConfig = {
   },
   devIndicators: {
     position: 'bottom-right'
-  },
-  sassOptions: {
-    includePaths: [path.join(__dirname, 'styles')]
   },
   poweredByHeader: false,
   async headers() {

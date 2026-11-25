@@ -45,7 +45,7 @@ const DeleteFile = async ({ fileId, fileName }: DeleteFileProps) => {
       <div className="flex flex-col gap-2">
         <h3
           id="deleteFileTitle"
-          className="font-serif text-xl font-bold leading-tight"
+          className="font-serif text-xl leading-tight font-bold"
         >
           Delete file
         </h3>

@@ -44,7 +44,7 @@ const CreateCourse = async () => {
       <div className="flex flex-col gap-2">
         <h3
           id="newCourseTitle"
-          className="font-serif text-xl font-bold leading-tight"
+          className="font-serif text-xl leading-tight font-bold"
         >
           Add a new course
         </h3>

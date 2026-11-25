@@ -63,7 +63,7 @@ const RenameCourse = async ({ currentName, courseId }: RenameCourseProps) => {
       <div className="flex flex-col gap-2">
         <h3
           id="renameCourseTitle"
-          className="font-serif text-xl font-bold leading-tight"
+          className="font-serif text-xl leading-tight font-bold"
         >
           Rename course
         </h3>

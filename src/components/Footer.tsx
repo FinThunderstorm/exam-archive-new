@@ -6,9 +6,7 @@ const Footer = () => {
   return (
     <footer className="footer-container bg-gray-800 text-white">
       <div className="footer-name">
-        <span className="font-serif text-lg font-bold uppercase">
-          Tärpistö
-        </span>
+        <span className="font-serif text-lg font-bold uppercase">Tärpistö</span>
         <span>The TKO-äly ry exam archive.</span>
       </div>
       <p className="footer-email">

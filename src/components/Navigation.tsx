@@ -23,15 +23,13 @@ const ListingNavigation = ({
         aria-label={label}
         className="navigation-back"
       >
-        <ArrowUturnLeftIcon className="h-6 w-6 m-2 stroke-gray-800 stroke-2" />
+        <ArrowUturnLeftIcon className="m-2 h-6 w-6 stroke-gray-800 stroke-2" />
       </Link>
     )}
-    <h2 className="navigation-title font-serif text-3xl font-extrabold leading-tight">
+    <h2 className="navigation-title font-serif text-3xl leading-tight font-extrabold">
       {title}
     </h2>
-    <div className="navigation-actions">
-      {children}
-    </div>
+    <div className="navigation-actions">{children}</div>
   </nav>
 )
 

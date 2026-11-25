@@ -8,7 +8,7 @@ import Header from '@components/Header'
 import Footer from '@components/Footer'
 import Providers from './Providers'
 
-import '@styles/main.scss'
+import '@styles/main.css'
 
 export const metadata = {
   title: 'Tärpistö - TKO-äly ry',

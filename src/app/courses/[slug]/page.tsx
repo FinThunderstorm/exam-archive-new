@@ -29,7 +29,7 @@ const Page = async ({ params }: PageProps<'/courses/[slug]'>) => {
       data-course-name={course.name}
     >
       <div className="flex flex-col gap-1 divide-y divide-yellow-500">
-        <h3 className="px-2 font-serif text-xl font-bold lowercase leading-tight">
+        <h3 className="px-2 font-serif text-xl leading-tight font-bold lowercase">
           Exams
         </h3>
         <div
@@ -50,7 +50,7 @@ const Page = async ({ params }: PageProps<'/courses/[slug]'>) => {
         </div>
       </div>
       <div className="flex flex-col gap-1 divide-y divide-yellow-500">
-        <h3 className="px-2 font-serif text-xl font-bold lowercase leading-tight">
+        <h3 className="px-2 font-serif text-xl leading-tight font-bold lowercase">
           Lecture notes
         </h3>
         <div
@@ -71,7 +71,7 @@ const Page = async ({ params }: PageProps<'/courses/[slug]'>) => {
         </div>
       </div>
       <div className="flex flex-col gap-1 divide-y divide-yellow-500">
-        <h3 className="px-2 font-serif text-xl font-bold lowercase leading-tight">
+        <h3 className="px-2 font-serif text-xl leading-tight font-bold lowercase">
           Exercises
         </h3>
         <div
@@ -92,7 +92,7 @@ const Page = async ({ params }: PageProps<'/courses/[slug]'>) => {
         </div>
       </div>
       <div className="flex flex-col gap-1 divide-y divide-yellow-500">
-        <h3 className="px-2 font-serif text-xl font-bold lowercase leading-tight">
+        <h3 className="px-2 font-serif text-xl leading-tight font-bold lowercase">
           Others
         </h3>
         <div

@@ -40,7 +40,7 @@ const FileListItem = ({ file, showManage }: FileListItemProps) => {
         role="cell"
         ariaHidden={true}
         alt=""
-        className="list-row-icon mx-2 h-6 w-6 flex-shrink-0"
+        className="list-row-icon mx-2 h-6 w-6 shrink-0"
       />
       <div role="cell" className="list-row-name">
         <Link
@@ -73,7 +73,7 @@ const FileListItem = ({ file, showManage }: FileListItemProps) => {
             aria-label={`Manage "${fileName}"`}
             title={`Manage "${fileName}"`}
             href={`${downloadUrl}/manage`}
-            className="mx-2 flex w-10 flex-row bg-gray-800 px-3 py-1 font-serif lowercase text-white ring-inset hover:bg-gray-600 focus:ring focus:ring-gray-400"
+            className="mx-2 flex w-10 flex-row bg-gray-800 px-3 py-1 font-serif text-white lowercase ring-inset hover:bg-gray-600 focus:ring-3 focus:ring-gray-400"
           >
             <PencilSquareIcon className="h-4 w-4 self-center" />{' '}
             <span className="sr-only">{`Manage file "${fileName}"`}</span>
