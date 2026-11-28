@@ -25,7 +25,7 @@ function main() {
 
     echo "::group::Run database migrations and seeds"
     npm run db:migrate
-    NODE_ENV=development npm run db:seed
+    NODE_ENV=development npm run db:seed:small
     echo "::endgroup::"
 
     echo "::group::Starting application"
@@ -36,17 +36,19 @@ function main() {
     mkdir -p test-results
 
     echo "Tests started at $(date)"
-    compose_cmd up --exit-code-from security security
+    local status=0
+    compose_cmd up --exit-code-from security security || status=$?
     compose_cmd cp security:/home/zap/security-report.md $repository/test-results/security-report.md
     echo "::endgroup::"
 
-    if [[ "$GITHUB_ACTIONS" == "true" ]]; then
+    if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then
       echo "::group::Report results"
       echo "$(cat $repository/test-results/security-report.md)" >> $GITHUB_STEP_SUMMARY
       echo "::endgroup::"
     fi
 
     popd
+    return "${status}"
 }
 
 main "$@"

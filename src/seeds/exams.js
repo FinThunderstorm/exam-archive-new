@@ -1,4 +1,6 @@
-exports.seed = function (knex) {
+const { pickSeedSet } = require('../seedSet')
+
+exports.seed = async (knex) => {
   if (process.env.NODE_ENV !== 'development') {
     console.error(
       'Not running seeds when not in dev. This would truncate the table!'
@@ -6,12 +8,10 @@ exports.seed = function (knex) {
     return
   }
 
-  // Deletes ALL existing entries
-  return knex('exams')
-    .del()
-    .then(function () {
-      // Inserts seed entries
-      return knex('exams').insert([
+  await knex('exams').del()
+  await knex('exams').insert(
+    pickSeedSet(
+      [
         {
           id: '1964',
           course_id: '40',
@@ -7404,11 +7404,11 @@ exports.seed = function (knex) {
           created_at: '2020-07-28 20:39:31.946498+00',
           updated_at: '2021-03-28 10:22:54.544357+00'
         }
-      ])
-    })
-    .then(() => {
-      return knex.raw(
-        "SELECT setval('exams_id_seq', (SELECT MAX(id) FROM exams), true);"
-      )
-    })
+      ],
+      (row) => row.course_id
+    )
+  )
+  await knex.raw(
+    "SELECT setval('exams_id_seq', (SELECT MAX(id) FROM exams), true);"
+  )
 }

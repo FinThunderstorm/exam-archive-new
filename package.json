@@ -10,6 +10,7 @@
     "build": "next build",
     "db:migrate": "knex migrate:latest",
     "db:seed": "knex seed:run",
+    "db:seed:small": "SEED_SET=small knex seed:run",
     "lint": "biome check --write",
     "test": "playwright test"
   },

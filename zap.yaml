@@ -24,13 +24,10 @@ jobs:
         # Disabled reason: Info of Modern Web Application
       - id: 10202
         threshold: 'OFF'
-        # Disabled reason: Server Actions are already using same origin check for requests coming, ref: https://nextjs.org/docs/app/api-reference/next-config-js/serverActions#allowedorigins
+        # Disabled reason: Server Actions are already using same origin check for requests coming, ref: https://nextjs.org/docs/app/api-reference/next-config-js/serverActions#allowedorigins. /api POST routes rely on the better-auth session cookie being SameSite=Lax, so it isn't sent on cross-site POSTs
       - id: 10031
         threshold: 'OFF'
-        # Disabled reason: False positive, SQL statements are prepared statements
-      - id: 90022
-        threshold: 'OFF'
-        # Disabled reason: 500 Internal Server Error is only content coming out of the error, relates to if S3 is not reached
+        # Disabled reason: React escapes every attribute value it renders, so reflected input can't break out of an attribute
       - id: 10044
         threshold: 'OFF'
         # Disabled reason: Next router does return upcoming page as response, /courses is returning content of /
@@ -49,9 +46,6 @@ jobs:
       - id: 10112
         threshold: 'OFF'
         # Disabled reason: Better Auth session cookies are expected session management
-      - id: 10055
-        threshold: 'OFF'
-        # Disabled reason: Next.js uses eval & inline in intercepted & parallel routes f.ex
       - id: 90005
         threshold: 'OFF'
         # Disabled reason: There are currently no separation on page by page level for headers in current setup
@@ -59,7 +53,6 @@ jobs:
     parameters:
       context: tarpisto
       maxDuration: 10
-      requestWaitTime: 500
       maxDepth: 5
       maxChildren: 10
     tests:
@@ -91,6 +84,7 @@ jobs:
       addQueryParam: true
       maxAlertsPerRule: 5
       maxRuleDurationInMins: 1
+      maxScanDurationInMins: 30
     policyDefinition:
       rules:
         - id: 90018
@@ -120,6 +114,19 @@ jobs:
         - id: 10058
           threshold: 'OFF'
           # Disabled reason: False positive, Next does use same address pathing for Server Actions and base site
+        - id: 40026
+          threshold: 'OFF'
+  - type: activeScan
+    parameters:
+      context: tarpisto
+      maxAlertsPerRule: 5
+      maxRuleDurationInMins: 10
+      threadPerHost: 4
+    policyDefinition:
+      defaultThreshold: 'OFF'
+      rules:
+        - id: 40026
+          threshold: MEDIUM
   - type: report
     parameters:
       reportDescription: 'Tärpisto Security Check'

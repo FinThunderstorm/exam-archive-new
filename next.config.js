@@ -1,10 +1,5 @@
 /** @type {import('next').NextConfig} */
 
-const csp =
-  process.env.NODE_ENV === 'development'
-    ? ''
-    : "default-src 'self'; img-src 'self'; media-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none';"
-
 const nextConfig = {
   distDir: `dist/${process.env.NODE_ENV}`,
   reactStrictMode: true,
@@ -33,14 +28,6 @@ const nextConfig = {
             // Permissions-Policy is blacklist-based, so we need to explicitly set all features we want to disable
             value:
               'microphone=(), geolocation=(), usb=(), payment=(), autoplay=(), display-capture=(), encrypted-media=(), gamepad=(), gyroscope=(), midi=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=()'
-          },
-          {
-            key: 'X-XSS-Protection',
-            value: '1; mode=block'
-          },
-          {
-            key: 'Content-Security-Policy',
-            value: csp
           }
         ]
       }
