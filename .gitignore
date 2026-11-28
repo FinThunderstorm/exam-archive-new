@@ -1,6 +1,6 @@
 # ignore typescript output
 dist/
-files/
+/files/
 pg-data/
 .vscode/
 *.pem
