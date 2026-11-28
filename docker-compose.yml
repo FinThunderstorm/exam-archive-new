@@ -30,6 +30,19 @@ services:
     volumes:
       - tarpisto-pg-data:/data/pgdata
 
+  playwright:
+    image: tarpisto-playwright:${PLAYWRIGHT_VERSION:-}
+    build:
+      context: ./docker
+      dockerfile: playwright.Dockerfile
+      args:
+        PLAYWRIGHT_VERSION: ${PLAYWRIGHT_VERSION:-}
+    profiles: [test]
+    init: true
+    shm_size: 1gb
+    ports:
+      - 127.0.0.1::3000
+
 volumes:
   tarpisto-pg-data:
   tarpisto-garage-data:

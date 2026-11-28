@@ -398,12 +398,33 @@ test.describe('FileList looks right', () => {
   })
 })
 
-// test('FileLIst screenshot testing', async ({ page }) => {
-//   await page.goto('/archive/3-advanced-course-in-machine-learning')
-//   await expect(page).toHaveScreenshot({
-//     fullPage: true
-//   })
-// })
+test('course page screenshot', async ({ page, request }, { testId }) => {
+  const courseRes = await request.post('/api/courses/create', {
+    data: { courseName: `Screenshot course ${testId}` }
+  })
+  const course: CourseListItem = await courseRes.json()
+  await request.post('/api/files/upload', {
+    multipart: {
+      courseId: course.id,
+      type: 'exam',
+      pdf: {
+        name: 'screenshot-exam.pdf',
+        mimeType: 'application/pdf',
+        buffer: Buffer.from('This is a test.')
+      }
+    }
+  })
+
+  await page.goto(urlForCourse(course.id, course.name))
+  await expect(page).toHaveScreenshot({
+    fullPage: true,
+    mask: [page.getByTestId('upload-date-time')]
+  })
+
+  await request.post('/api/courses/delete', {
+    data: { courseId: course.id }
+  })
+})
 
 test.describe('FileListing functions right', () => {
   test.beforeEach(async ({ request }, { testId }) => {

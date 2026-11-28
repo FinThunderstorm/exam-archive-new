@@ -8,6 +8,8 @@ const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 9010
  */
 const config: PlaywrightTestConfig = {
   testDir: './src/tests',
+  snapshotPathTemplate:
+    '{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-projectName}{ext}',
   /* Maximum time one test can run for. */
   timeout: 30 * 1000,
   expect: {

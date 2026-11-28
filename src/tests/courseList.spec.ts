@@ -190,13 +190,6 @@ test.describe('courseList looks right', () => {
   })
 })
 
-// test('FileLIst screenshot testing', async ({ page }) => {
-//   await page.goto('/')
-//   await expect(page).toHaveScreenshot({
-//     fullPage: true
-//   })
-// })
-
 test.describe('courselisting functions works', () => {
   test.beforeEach(async ({ request }, { testId }) => {
     const introRes = await request.post('/api/courses/create', {

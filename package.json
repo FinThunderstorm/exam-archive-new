@@ -11,9 +11,7 @@
     "db:migrate": "knex migrate:latest",
     "db:seed": "knex seed:run",
     "lint": "biome check --write",
-    "test": "playwright test",
-    "test:install": "playwright install --with-deps",
-    "test:update-screenshots": "playwright test --update-snapshots"
+    "test": "playwright test"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1175.0",
