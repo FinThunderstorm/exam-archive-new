@@ -8,6 +8,8 @@ import DeleteFile from '@components/tools/DeleteFile'
 import UpdateFile from '@components/tools/UpdateFile'
 import { validateUserRights } from '@services/tkoUserService'
 
+export { generateMetadata } from '../../../../../files/[fileId]/[fileName]/manage/layout'
+
 const Page = async ({
   params
 }: PageProps<'/files/[fileId]/[fileName]/manage'>) => {

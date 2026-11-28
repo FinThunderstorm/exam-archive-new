@@ -8,6 +8,8 @@ import RenameCourse from '@components/tools/RenameCourse'
 import DeleteCourse from '@components/tools/DeleteCourse'
 import { validateUserRights } from '@services/tkoUserService'
 
+export { generateMetadata } from '../../../../courses/(manage)/[slug]/manage/layout'
+
 const Page = async ({ params }: PageProps<'/courses/[slug]/manage'>) => {
   await validateUserRights('rename', 'remove')
 

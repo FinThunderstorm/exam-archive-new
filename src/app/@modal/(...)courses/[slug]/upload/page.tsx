@@ -7,6 +7,8 @@ import Modal from '@components/Modal'
 import UploadFiles from '@components/tools/UploadFiles'
 import { validateUserRights } from '@services/tkoUserService'
 
+export { generateMetadata } from '../../../../courses/(upload)/[slug]/upload/layout'
+
 const Page = async ({ params }: PageProps<'/courses/[slug]/upload'>) => {
   await validateUserRights('upload')
 
