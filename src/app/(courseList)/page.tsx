@@ -10,17 +10,19 @@ const Page = async () => {
   const courses = await getCourseListing()
 
   return (
-    <div role="table" aria-label="Courses" className="list-container divide-y">
+    <table aria-label="Courses" className="list-container">
       <CourseListHeader showManage={rights.remove || rights.rename} />
-      {courses.length === 0 && <NoCoursesFound />}
-      {courses.map(course => (
-        <CourseListItem
-          key={course.id}
-          course={course}
-          showManage={rights.remove || rights.rename}
-        />
-      ))}
-    </div>
+      <tbody className="contents divide-y">
+        {courses.length === 0 && <NoCoursesFound />}
+        {courses.map(course => (
+          <CourseListItem
+            key={course.id}
+            course={course}
+            showManage={rights.remove || rights.rename}
+          />
+        ))}
+      </tbody>
+    </table>
   )
 }
 

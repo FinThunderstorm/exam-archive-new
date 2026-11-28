@@ -28,43 +28,38 @@ const FileListItem = ({ file, showManage }: FileListItemProps) => {
   const { extname, basename } = splitExtension(fileName)
 
   return (
-    <div
-      role="row"
+    <tr
       className="list-row py-2 hover:bg-slate-100"
       data-file-id={id}
       data-file-name={fileName}
     >
-      <Icon
-        role="cell"
-        ariaHidden={true}
-        alt=""
-        className="list-row-icon mx-2 h-6 w-6 shrink-0"
-      />
-      <div role="cell" className="list-row-name">
+      <td className="list-row-icon">
+        <Icon ariaHidden={true} alt="" className="mx-2 h-6 w-6 shrink-0" />
+      </td>
+      <td className="list-row-name">
         <Link
           href={downloadUrl}
           title={`Open "${fileName}"`}
-          arial-label={`Open "${fileName}"`}
           target="_blank"
           className="hover:underline hover:decoration-cyan-500"
         >
           {basename}
           {extname}
         </Link>
-      </div>
+      </td>
       {uploadDate && (
-        <time
-          role="cell"
-          className="list-row-date font-mono text-xs text-gray-600"
-          title={`Uploaded on ${formatDate(uploadDate)}`}
-          dateTime={uploadDate.toISOString()}
-          data-test-id="upload-date-time"
-        >
-          {formatDate(uploadDate)}
-        </time>
+        <td className="list-row-date font-mono text-xs text-gray-600">
+          <time
+            title={`Uploaded on ${formatDate(uploadDate)}`}
+            dateTime={uploadDate.toISOString()}
+            data-test-id="upload-date-time"
+          >
+            {formatDate(uploadDate)}
+          </time>
+        </td>
       )}
       {showManage && (
-        <div role="cell" className="list-row-manage">
+        <td className="list-row-manage">
           <Link
             aria-label={`Manage "${fileName}"`}
             title={`Manage "${fileName}"`}
@@ -74,9 +69,9 @@ const FileListItem = ({ file, showManage }: FileListItemProps) => {
             <PencilSquareIcon className="h-4 w-4 self-center" />{' '}
             <span className="sr-only">{`Manage file "${fileName}"`}</span>
           </Link>
-        </div>
+        </td>
       )}
-    </div>
+    </tr>
   )
 }
 

@@ -1,28 +1,21 @@
 const FileListHeader = () => {
   return (
-    <div role="row" className="admin-list-row py-2">
-      <div role="columnheader" className="list-row-icon">
-        <span className="sr-only">Icon</span>
-      </div>
-      <div
-        role="columnheader"
-        className="admin-list-row-id self-end font-serif font-bold lowercase"
-      >
-        ID
-      </div>
-      <div
-        role="columnheader"
-        className="admin-list-row-filename font-serif font-bold lowercase"
-      >
-        Filename
-      </div>
-      <div
-        role="columnheader"
-        className="admin-list-row-filepath font-serif font-bold lowercase"
-      >
-        File path / Object key
-      </div>
-    </div>
+    <thead className="contents">
+      <tr className="admin-list-row border-b py-2">
+        <th className="list-row-icon">
+          <span className="sr-only">Icon</span>
+        </th>
+        <th className="admin-list-row-id self-end text-left font-serif font-bold lowercase">
+          ID
+        </th>
+        <th className="admin-list-row-filename text-left font-serif font-bold lowercase">
+          Filename
+        </th>
+        <th className="admin-list-row-filepath text-left font-serif font-bold lowercase">
+          File path / Object key
+        </th>
+      </tr>
+    </thead>
   )
 }
 

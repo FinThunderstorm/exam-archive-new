@@ -16,7 +16,7 @@ export class CourseList {
   }
 
   async getCourseItemRowById(courseId: number) {
-    return await this.page.locator(`div[data-course-id="${courseId}"]`)
+    return await this.page.locator(`tr[data-course-id="${courseId}"]`)
   }
 
   async getCourseItemRowByName(courseName: string) {

@@ -307,16 +307,16 @@ test.describe('FileList looks right', () => {
 
     const exam = await kayttajaPage
       .getByLabel('Exams')
-      .locator(`div[data-file-name="exam-pdf-${workerIndex}.pdf"]`)
+      .locator(`tr[data-file-name="exam-pdf-${workerIndex}.pdf"]`)
     const notes = await kayttajaPage
       .getByLabel('Lecture notes')
-      .locator(`div[data-file-name="notes-pdf-${workerIndex}.pdf"]`)
+      .locator(`tr[data-file-name="notes-pdf-${workerIndex}.pdf"]`)
     const exercise = await kayttajaPage
       .getByLabel('Exercises')
-      .locator(`div[data-file-name="exercise-pdf-${workerIndex}.pdf"]`)
+      .locator(`tr[data-file-name="exercise-pdf-${workerIndex}.pdf"]`)
     const other = await kayttajaPage
       .getByLabel('Others')
-      .locator(`div[data-file-name="other-pdf-${workerIndex}.pdf"]`)
+      .locator(`tr[data-file-name="other-pdf-${workerIndex}.pdf"]`)
 
     const examManage = exam.getByRole('link', { name: 'manage' })
     const notesManage = notes.getByRole('link', { name: 'manage' })

@@ -290,7 +290,7 @@
   grid-row: empty-start / empty-end;
 }
 
-.list-row > img {
+.list-row-icon > img {
   max-width: unset;
 }
 

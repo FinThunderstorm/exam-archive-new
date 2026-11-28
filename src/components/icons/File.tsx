@@ -7,7 +7,6 @@ import PhotoIconFile from '@media/icon-photo.svg'
 interface IconProps {
   alt: string
   className: string
-  role: string
   ariaHidden: boolean
 }
 
@@ -15,15 +14,9 @@ const [DocumentIcon, PdfIcon, PhotoIcon] = [
   DocumentIconFile,
   PdfIconFile,
   PhotoIconFile
-].map(src => ({ alt, className, role, ariaHidden }: IconProps) => {
+].map(src => ({ alt, className, ariaHidden }: IconProps) => {
   return (
-    <Image
-      src={src}
-      role={role}
-      aria-hidden={ariaHidden}
-      className={className}
-      alt={alt}
-    />
+    <Image src={src} aria-hidden={ariaHidden} className={className} alt={alt} />
   )
 })
 

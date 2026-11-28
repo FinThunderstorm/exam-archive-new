@@ -87,14 +87,14 @@ export class FileList {
     const locator = type
       ? this.page.getByLabel(this.getLabelByType(type))
       : this.page.getByLabel('Exams')
-    return await locator.locator(`div[data-file-id="${fileId}"]`)
+    return await locator.locator(`tr[data-file-id="${fileId}"]`)
   }
 
   async getFileItemRowByName(fileName: string, type?: string) {
     const locator = type
       ? this.page.getByLabel(this.getLabelByType(type))
       : this.page.getByLabel('Exams')
-    return await locator.locator(`div[data-file-name="${fileName}"]`)
+    return await locator.locator(`tr[data-file-name="${fileName}"]`)
   }
 
   private async getFileRenameInputById(fileId: number) {

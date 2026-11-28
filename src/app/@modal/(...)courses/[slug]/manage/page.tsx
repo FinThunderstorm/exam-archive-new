@@ -26,8 +26,6 @@ const Page = async ({ params }: PageProps<'/courses/[slug]/manage'>) => {
   return (
     <Modal title={`Manage course "${course.name}"`}>
       <div
-        role="group"
-        aria-label={`Manage course "${course.name}"`}
         className="flex flex-col gap-8"
         data-course-id={course.id}
         data-course-name={course.name}

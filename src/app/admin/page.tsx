@@ -20,16 +20,14 @@ const Page = async () => {
   const objects = s3Objects.sort(sortByPrefixThenObjNameAsc)
 
   return (
-    <div
-      role="table"
-      aria-label="Files"
-      className="admin-list-container divide-y"
-    >
+    <table aria-label="Files" className="admin-list-container">
       <ObjectListHeader />
-      {objects.map(file => (
-        <ObjectListItem key={file.id} file={file} />
-      ))}
-    </div>
+      <tbody className="contents divide-y">
+        {objects.map(file => (
+          <ObjectListItem key={file.id} file={file} />
+        ))}
+      </tbody>
+    </table>
   )
 }
 

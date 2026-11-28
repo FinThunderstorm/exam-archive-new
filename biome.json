@@ -44,10 +44,6 @@
   "linter": {
     "rules": {
       "preset": "recommended",
-      "a11y": {
-        "useSemanticElements": "off",
-        "useFocusableInteractive": "off"
-      },
       "correctness": {
         "useJsxKeyInIterable": "error"
       },

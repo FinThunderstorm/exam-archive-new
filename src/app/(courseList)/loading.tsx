@@ -5,25 +5,21 @@ import { getSessionUser } from '@services/tkoUserService'
 
 const Loading = async () => {
   const { rights } = await getSessionUser()
+  const showManage = rights.rename || rights.remove
 
   return (
-    <main
+    <table
       aria-busy="true"
       aria-label="Loading courses..."
-      className="list-container divide-y pb-5"
+      className="list-container pb-5"
     >
-      <CourseListHeader showManage={rights.rename || rights.remove} />
-      <LoadingItem showManage={rights.rename || rights.remove} />
-      <LoadingItem showManage={rights.rename || rights.remove} />
-      <LoadingItem showManage={rights.rename || rights.remove} />
-      <LoadingItem showManage={rights.rename || rights.remove} />
-      <LoadingItem showManage={rights.rename || rights.remove} />
-      <LoadingItem showManage={rights.rename || rights.remove} />
-      <LoadingItem showManage={rights.rename || rights.remove} />
-      <LoadingItem showManage={rights.rename || rights.remove} />
-      <LoadingItem showManage={rights.rename || rights.remove} />
-      <LoadingItem showManage={rights.rename || rights.remove} />
-    </main>
+      <CourseListHeader showManage={showManage} />
+      <tbody className="contents divide-y">
+        {[...Array(10).keys()].map(i => (
+          <LoadingItem key={i} showManage={showManage} />
+        ))}
+      </tbody>
+    </table>
   )
 }
 
