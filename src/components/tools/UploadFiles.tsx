@@ -11,6 +11,8 @@ import { redirect } from 'next/navigation'
 
 import configs from '@lib/config'
 import { urlForCourse } from '@lib/courses'
+import { isAllowedMimeType } from '@lib/files'
+import { UploadFilesForm } from '@lib/types'
 import { getCourseInfo, createFile } from '@services/archive'
 import s3 from '@services/s3'
 import { validateRights } from '@services/tkoUserService'
@@ -28,8 +30,10 @@ const UploadFiles = async ({ courseId }: UploadFileProps) => {
     if (!isRights) {
       throw new Error('Unauthorized')
     }
-    const type = formData.get('type') as string
-    const courseId = parseInt(formData.get('courseId') as string, 10) // TODO: make better type check
+    const { type, courseId } = UploadFilesForm.parse({
+      type: formData.get('type'),
+      courseId: formData.get('courseId')
+    })
 
     const course = await getCourseInfo(courseId)
     if (course === null) {
@@ -45,11 +49,7 @@ const UploadFiles = async ({ courseId }: UploadFileProps) => {
         const originalFilename = file.name as string
         const contentType = file.type as string
 
-        if (
-          !contentType.startsWith('image/') &&
-          contentType !== 'application/pdf' &&
-          contentType !== 'text/plain'
-        ) {
+        if (!isAllowedMimeType(contentType)) {
           return null
         }
 

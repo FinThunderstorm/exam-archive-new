@@ -1,18 +1,15 @@
 import { type NextRequest, NextResponse } from 'next/server'
-import { z } from 'zod'
+import { parseBody } from '@lib/api'
 import { create as contentDisposition } from 'content-disposition'
 import { transliterate } from 'transliteration'
 
 import { getFileNameById, updateFile } from '@services/archive'
 import configs from '@lib/config'
+import { FileIdBody, FileName, FileType } from '@lib/types'
 import s3 from '@services/s3'
 import { validateRights } from '@services/tkoUserService'
 
-const UpdateFileBody = z.object({
-  fileId: z.number(),
-  type: z.string().regex(/exam|notes|exercise|other/),
-  name: z.string().min(1)
-})
+const UpdateFileBody = FileIdBody.extend({ type: FileType, name: FileName })
 
 export const POST = async (req: NextRequest) => {
   try {
@@ -26,27 +23,11 @@ export const POST = async (req: NextRequest) => {
       )
     }
 
-    const body = await req.json()
-
-    const { fileId, type, name } = UpdateFileBody.parse(body)
-
-    if (!name) {
-      return NextResponse.json(
-        { error: `Name missing` },
-        {
-          status: 400
-        }
-      )
+    const parsed = await parseBody(req, UpdateFileBody)
+    if ('error' in parsed) {
+      return parsed.error
     }
-
-    if (!type) {
-      return NextResponse.json(
-        { error: `Type missing` },
-        {
-          status: 400
-        }
-      )
-    }
+    const { fileId, type, name } = parsed.data
 
     const oldName = await getFileNameById(fileId)
 

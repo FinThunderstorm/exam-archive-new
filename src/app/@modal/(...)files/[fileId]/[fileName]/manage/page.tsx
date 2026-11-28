@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 
-import { FileIdParams } from '@lib/types'
+import { parseFileId } from '@lib/files'
 import { getFileNameById } from '@services/archive'
 
 import Modal from '@components/Modal'
@@ -13,11 +13,7 @@ const Page = async ({
 }: PageProps<'/files/[fileId]/[fileName]/manage'>) => {
   await validateUserRights('rename', 'remove')
 
-  const parsedParams = FileIdParams.safeParse(await params)
-  if (!parsedParams.success) {
-    notFound()
-  }
-  const { fileId } = parsedParams.data
+  const { fileId } = parseFileId(await params)
 
   const file = await getFileNameById(fileId)
 

@@ -2,6 +2,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { urlForCourseListing } from '@lib/courses'
+import { CourseIdParams } from '@lib/types'
 import { deleteCourse } from '@services/archive'
 import { validateRights } from '@services/tkoUserService'
 
@@ -15,14 +16,16 @@ interface DeleteCourseProps {
 const DeleteCourse = async ({ courseId, courseName }: DeleteCourseProps) => {
   const handleDeleteCourse = async (formData: FormData) => {
     'use server'
+    const isRights = await validateRights('remove')
+    if (!isRights) {
+      throw new Error('Unauthorized')
+    }
+
+    const { courseId } = CourseIdParams.parse({
+      courseId: formData.get('courseId')
+    })
+
     try {
-      const isRights = await validateRights('upload')
-      if (!isRights) {
-        throw new Error('Unauthorized')
-      }
-
-      const courseId = parseInt(formData.get('courseId') as string, 10) // TODO: make better type check
-
       await deleteCourse(courseId)
     } catch (e) {
       console.error(e)

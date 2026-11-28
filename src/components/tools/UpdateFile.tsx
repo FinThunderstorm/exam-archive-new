@@ -31,16 +31,11 @@ const UpdateFile = async ({
       throw new Error('Unauthorized')
     }
 
-    const body = UpdateFileInfo.safeParse({
+    const { fileId, fileName, type } = UpdateFileInfo.parse({
       fileId: formData.get('fileId'),
       fileName: formData.get('fileName'),
       type: formData.get('type')
     })
-    if (!body.success) {
-      return
-    }
-
-    const { fileId, fileName, type } = body.data
 
     const info = await getFileNameById(fileId)
     if (!info) {

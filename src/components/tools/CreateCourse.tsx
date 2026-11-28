@@ -17,17 +17,14 @@ const CreateCourse = async () => {
       throw new Error('Unauthorized')
     }
 
-    const body = CourseName.safeParse(formData.get('courseName'))
-    if (!body.success) {
-      return
-    }
+    const courseName = CourseName.parse(formData.get('courseName'))
 
-    const existingCourse = await findCourseByName(body.data.trim())
+    const existingCourse = await findCourseByName(courseName)
     if (existingCourse) {
       return
     }
 
-    const createdCourse = await createCourse({ name: body.data })
+    const createdCourse = await createCourse(courseName)
 
     revalidatePath('/', 'layout')
     redirect(urlForCourse(createdCourse.id, createdCourse.name))

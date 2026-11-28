@@ -1,13 +1,11 @@
 import { z } from 'zod'
+import { parseBody } from '@lib/api'
+import { CourseName } from '@lib/types'
 import { findCourseByName, createCourse } from '@services/archive'
 import { validateRights } from '@services/tkoUserService'
 import { type NextRequest, NextResponse } from 'next/server'
 
-const CreateCourseBody = z
-  .object({
-    courseName: z.string().min(1)
-  })
-  .transform(body => body.courseName)
+const CreateCourseBody = z.object({ courseName: CourseName })
 
 export const POST = async (req: NextRequest) => {
   try {
@@ -21,10 +19,12 @@ export const POST = async (req: NextRequest) => {
       )
     }
 
-    const body = await req.json()
-
-    const courseName = CreateCourseBody.parse(body)
-    const existingCourse = await findCourseByName(courseName.trim())
+    const parsed = await parseBody(req, CreateCourseBody)
+    if ('error' in parsed) {
+      return parsed.error
+    }
+    const { courseName } = parsed.data
+    const existingCourse = await findCourseByName(courseName)
 
     if (existingCourse) {
       return NextResponse.json(
@@ -35,7 +35,7 @@ export const POST = async (req: NextRequest) => {
       )
     }
 
-    const createdCourse = await createCourse({ name: courseName })
+    const createdCourse = await createCourse(courseName)
 
     return NextResponse.json(createdCourse)
   } catch (e) {

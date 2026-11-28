@@ -20,6 +20,7 @@ const Input = ({
       title={title}
       placeholder={placeholder}
       defaultValue={defaultValue}
+      required
     />
   )
 }

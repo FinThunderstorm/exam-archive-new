@@ -1,4 +1,5 @@
-import { z } from 'zod'
+import { parseBody } from '@lib/api'
+import { CourseIdBody } from '@lib/types'
 import {
   deleteCourse,
   CourseNotFoundError,
@@ -6,12 +7,6 @@ import {
 } from '@services/archive'
 import { validateRights } from '@services/tkoUserService'
 import { type NextRequest, NextResponse } from 'next/server'
-
-const DeleteCourseBody = z
-  .object({
-    courseId: z.number()
-  })
-  .transform(courseId => courseId.courseId)
 
 export const POST = async (req: NextRequest) => {
   try {
@@ -25,9 +20,11 @@ export const POST = async (req: NextRequest) => {
       )
     }
 
-    const body = await req.json()
-
-    const courseId = DeleteCourseBody.parse(body)
+    const parsed = await parseBody(req, CourseIdBody)
+    if ('error' in parsed) {
+      return parsed.error
+    }
+    const { courseId } = parsed.data
     await deleteCourse(courseId)
 
     return NextResponse.json({ ok: true })

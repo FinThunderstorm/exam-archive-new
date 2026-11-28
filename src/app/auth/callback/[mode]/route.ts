@@ -1,13 +1,10 @@
 import { redirect } from 'next/navigation'
-import { z } from 'zod'
-
-const LogoutParams = z.object({ mode: z.literal('out') })
 
 export const GET = async (
   _req: Request,
   { params }: RouteContext<'/auth/callback/[mode]'>
 ) => {
-  if (LogoutParams.safeParse(await params).success) {
+  if ((await params).mode === 'out') {
     return new Response(null, {
       status: 302,
       headers: { Location: 'https://tko-aly.fi' }

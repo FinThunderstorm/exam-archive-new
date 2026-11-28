@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { urlForCourse } from '@lib/courses'
-import { FileIdParams } from '@lib/types'
+import { parseFileId } from '@lib/files'
 import { getFileNameById } from '@services/archive'
 
 import ListingNavigation from '@components/Navigation'
@@ -10,11 +10,7 @@ import ListingNavigation from '@components/Navigation'
 export const generateMetadata = async ({
   params
 }: LayoutProps<'/files/[fileId]/[fileName]/manage'>): Promise<Metadata> => {
-  const parsedParams = FileIdParams.safeParse(await params)
-  if (!parsedParams.success) {
-    notFound()
-  }
-  const { fileId } = parsedParams.data
+  const { fileId } = parseFileId(await params)
 
   const file = await getFileNameById(fileId)
 
@@ -32,11 +28,7 @@ const Layout = async ({
   children,
   params
 }: LayoutProps<'/files/[fileId]/[fileName]/manage'>) => {
-  const parsedParams = FileIdParams.safeParse(await params)
-  if (!parsedParams.success) {
-    notFound()
-  }
-  const { fileId } = parsedParams.data
+  const { fileId } = parseFileId(await params)
 
   const file = await getFileNameById(fileId)
 

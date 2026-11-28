@@ -105,19 +105,16 @@ export const CourseLI = z
   }))
 export type CourseLI = z.infer<typeof CourseLI>
 
+export const FileType = z.enum(['exam', 'notes', 'exercise', 'other'])
+
 export const CreateFile = z.object({
-  type: z.string().regex(/exam|notes|exercise|other/),
+  type: FileType,
   courseId: z.number(),
   fileName: z.string(),
   mimeType: z.string(),
   filePath: z.string()
 })
 export type CreateFile = z.infer<typeof CreateFile>
-
-export const CreateCourse = z.object({
-  name: z.string()
-})
-export type CreateCourse = z.infer<typeof CreateCourse>
 
 export const Count = z
   .object({
@@ -156,28 +153,31 @@ export const AdminS3Object = z
   }))
 export type AdminS3Object = z.infer<typeof AdminS3Object>
 
-export const CourseName = z.string().min(1)
+export const CourseName = z.string().trim().min(1)
 export type CourseName = z.infer<typeof CourseName>
 
-export const UpdateFileInfo = z
-  .object({
-    fileId: z.string().regex(/^\d+$/),
-    fileName: z.string().min(1),
-    type: z.string().regex(/exam|notes|exercise|other/)
-  })
-  .transform(obj => ({
-    fileId: parseInt(obj.fileId, 10),
-    fileName: obj.fileName,
-    type: obj.type
-  }))
+export const FileName = z.string().trim().min(1)
+
+const Id = z.number().int().positive()
+
+export const FileIdParams = z.object({ fileId: z.coerce.number().pipe(Id) })
+export const FileIdBody = z.object({ fileId: Id })
+
+export const UpdateFileInfo = FileIdParams.extend({
+  fileName: FileName,
+  type: FileType
+})
 export type UpdateFileInfo = z.infer<typeof UpdateFileInfo>
 
-export const FileIdParams = z.object({
-  fileId: z.coerce.number().int().positive()
+export const CourseIdParams = z.object({ courseId: z.coerce.number().pipe(Id) })
+export const CourseIdBody = z.object({ courseId: Id })
+
+export const UploadFilesForm = CourseIdParams.extend({
+  type: FileType
 })
 
-export const CourseIdParams = z.object({
-  courseId: z.coerce.number().int().positive()
+export const RenameCourseInfo = CourseIdParams.extend({
+  courseName: CourseName
 })
 
 export const CourseSlugParams = z

@@ -2,6 +2,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { urlForCourse } from '@lib/courses'
+import { FileIdParams } from '@lib/types'
 import { deleteFile, findCourseByFileId } from '@services/archive'
 import { validateRights } from '@services/tkoUserService'
 
@@ -20,7 +21,9 @@ const DeleteFile = async ({ fileId, fileName }: DeleteFileProps) => {
       throw new Error('Unauthorized')
     }
 
-    const fileId = parseInt(formData.get('fileId') as string, 10) // TODO: make better type check
+    const { fileId } = FileIdParams.parse({
+      fileId: formData.get('fileId')
+    })
 
     const course = await findCourseByFileId(fileId)
 

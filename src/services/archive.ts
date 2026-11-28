@@ -9,7 +9,6 @@ import {
   CourseLI,
   FileLI,
   type CreateFile,
-  type CreateCourse,
   Count,
   FileInfo
 } from '@lib/types'
@@ -297,7 +296,7 @@ export const updateFile = async (
   return updatedFile
 }
 
-export const createCourse = async (course: CreateCourse) => {
+export const createCourse = async (name: string) => {
   const result = await dbPool.query(
     `
     INSERT INTO courses
@@ -307,7 +306,7 @@ export const createCourse = async (course: CreateCourse) => {
     RETURNING
       id, name, created_at AS last_modified
   `,
-    [course.name]
+    [name]
   )
   const createdCourse = CourseLI.parse(result.rows[0])
   return createdCourse
