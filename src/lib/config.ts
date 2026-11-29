@@ -1,7 +1,7 @@
-const getFromEnv = (key: string): string => {
-  const value = process.env[key]
+const getFromEnv = (...keys: string[]): string => {
+  const value = keys.map(key => process.env[key]).find(Boolean)
   if (!value) {
-    throw new Error(`The environment variable ${key} is not set.`)
+    throw new Error(`The environment variable ${keys[0]} is not set.`)
   }
   return value
 }
@@ -19,8 +19,8 @@ const PG_CONNECTION_STRING: string = getFromEnv('PG_CONNECTION_STRING')
 const USER_SERVICE_SERVICE_ID: string = getFromEnv('USER_SERVICE_SERVICE_ID')
 const USER_SERVICE_URL: string = getFromEnv('USER_SERVICE_URL')
 const USER_SERVICE_SECRET: string = getFromEnv('USER_SERVICE_SECRET')
-const NEXTAUTH_URL: string = getFromEnv('NEXTAUTH_URL')
-getFromEnv('NEXTAUTH_SECRET') // Checks if exists, NextAuth uses under the hood
+const AUTH_URL: string = getFromEnv('AUTH_URL', 'NEXTAUTH_URL')
+const AUTH_SECRET: string = getFromEnv('AUTH_SECRET', 'NEXTAUTH_SECRET')
 const AWS_REGION: string = getFromEnv('AWS_REGION')
 const AWS_ACCESS_KEY_ID: string = getFromEnv('AWS_ACCESS_KEY_ID')
 const AWS_SECRET_ACCESS_KEY: string = getFromEnv('AWS_SECRET_ACCESS_KEY')
@@ -37,7 +37,8 @@ export default {
   USER_SERVICE_SERVICE_ID,
   USER_SERVICE_URL,
   USER_SERVICE_SECRET,
-  NEXTAUTH_URL,
+  AUTH_URL,
+  AUTH_SECRET,
   AWS_REGION,
   AWS_ACCESS_KEY_ID,
   AWS_SECRET_ACCESS_KEY,

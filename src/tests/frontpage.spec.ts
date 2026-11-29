@@ -1,31 +1,15 @@
-import { encode } from 'next-auth/jwt'
 import { test, expect } from '@playwright/test'
-import config from '@lib/config'
-import type { UserMembership, UserRole } from '@lib/types'
+import { UserMembership, UserRole } from '@lib/types'
+import { setAuthentication } from './utils'
 
 test.describe('frontpage of Tärpistö works', () => {
   test.beforeEach(async ({ page, context }) => {
-    const token = await encode({
-      token: {
-        name: 'dev',
-        role: 'yllapitaja' as UserRole,
-        membership: 'jasen' as UserMembership,
-        rights: { access: true, upload: true, remove: true, rename: true }
-      },
-      secret: config.USER_SERVICE_SECRET
-    })
-
-    await context.addCookies([
-      {
-        name: 'next-auth.session-token',
-        value: token,
-        domain: '127.0.0.1',
-        path: '/',
-        httpOnly: true,
-        sameSite: 'Lax',
-        expires: -1
-      }
-    ])
+    await setAuthentication(
+      context,
+      UserRole.Yllapitaja,
+      UserMembership.Jasen,
+      'dev'
+    )
 
     await page.goto('/')
   })

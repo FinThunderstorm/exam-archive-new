@@ -1,60 +1,77 @@
 import { UserRole, UserMembership, type AccessRight } from '@lib/types'
-import { getServerSession } from 'next-auth'
+import { betterAuth } from 'better-auth'
+import { genericOAuth } from 'better-auth/plugins'
+import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
-import type { AuthOptions } from 'next-auth'
 import config from '@lib/config'
 
-export const authConfig: AuthOptions = {
+const SESSION_MAX_AGE = 7 * 24 * 60 * 60
+
+export const auth = betterAuth({
+  baseURL: `${config.AUTH_URL}/api/auth`,
+  secret: config.AUTH_SECRET,
+  disabledPaths: ['/update-user'],
   session: {
-    strategy: 'jwt'
-  },
-  callbacks: {
-    async jwt({ token, user }) {
-      if (user) {
-        token.role = user.role
-        token.membership = user.membership
-        token.rights = user.rights
-      }
-      return token
-    },
-    async session({ session, token }) {
-      if (session.user) {
-        session.user.role = token.role
-        session.user.membership = token.membership
-        session.user.rights = token.rights
-      }
-      return session
+    expiresIn: SESSION_MAX_AGE,
+    cookieCache: {
+      enabled: true,
+      maxAge: SESSION_MAX_AGE,
+      strategy: 'jwe',
+      refreshCache: true
     }
   },
-  providers: [
-    {
-      id: 'tkoaly',
-      name: 'TKO-äly Member Account',
-      type: 'oauth',
-      profile: async profile => {
-        return {
-          id: profile.sub,
-          name: profile.nickname,
-          role: profile.role,
-          membership: profile.membership,
-          rights: roleRights[profile.role as UserRole]
+  account: { storeStateStrategy: 'cookie', storeAccountCookie: true },
+  user: {
+    additionalFields: {
+      // No `input: false`: better-auth would then drop them from the provider
+      // profile too. Clients can't set them: /update-user is disabled, no email sign-up.
+      role: { type: 'string' },
+      membership: { type: 'string' }
+    }
+  },
+  plugins: [
+    genericOAuth({
+      config: [
+        {
+          providerId: 'tkoaly',
+          discoveryUrl: `${config.USER_SERVICE_URL}/.well-known/openid-configuration`,
+          clientId: config.USER_SERVICE_SERVICE_ID,
+          clientSecret: config.USER_SERVICE_SECRET,
+          scopes: ['openid', 'role', 'profile', 'membership'],
+          // User-service does not echo the OIDC nonce.
+          disableIdTokenNonceBinding: true,
+          requireIdTokenVerification: true,
+          overrideUserInfo: true,
+          getUserInfo: async tokens => {
+            if (!tokens.idToken) return null
+            const claims = JSON.parse(
+              Buffer.from(tokens.idToken.split('.')[1], 'base64url').toString()
+            )
+            return {
+              ...claims,
+              id: String(claims.sub),
+              email: `${claims.sub}@users.tko-aly.fi`,
+              emailVerified: true,
+              name: String(claims.nickname)
+            }
+          },
+          mapProfileToUser: profile => ({
+            role: String(profile.role),
+            membership: String(profile.membership)
+          })
         }
-      },
-      wellKnown: `${config.USER_SERVICE_URL}/.well-known/openid-configuration`,
-      clientId: config.USER_SERVICE_SERVICE_ID,
-      clientSecret: config.USER_SERVICE_SECRET,
-      authorization: {
-        params: { scope: 'openid role profile membership' }
-      }
-    }
+      ]
+    })
   ]
-}
+})
 
 export const isActiveMember = (membership: UserMembership) =>
-  membership === UserMembership.Jasen ||
-  membership === UserMembership.Kannatusjasen ||
-  membership === UserMembership.Kunniajasen ||
-  membership === UserMembership.Ulkojasen
+  [
+    UserMembership.Jasen,
+    UserMembership.Kannatusjasen,
+    UserMembership.Kunniajasen,
+    UserMembership.Ulkojasen
+  ].includes(membership)
 
 export const roleRights: {
   [role in UserRole]: { [right in AccessRight]: boolean }
@@ -92,12 +109,12 @@ export const roleRights: {
 }
 
 export const getSessionUser = async () => {
-  const session = await getServerSession(authConfig)
+  const session = await auth.api.getSession({ headers: await headers() })
 
-  if (!session?.user) {
+  if (!session) {
     if (config.APP_ENV === 'development' || config.APP_ENV === 'test') {
       return {
-        id: 1,
+        id: '1',
         name: 'dev',
         role: UserRole.Yllapitaja,
         membership: UserMembership.Jasen,
@@ -107,7 +124,14 @@ export const getSessionUser = async () => {
     redirect('/auth/signin')
   }
 
-  return session.user
+  const role = session.user.role as UserRole
+  return {
+    id: session.user.id,
+    name: session.user.name,
+    role,
+    membership: session.user.membership as UserMembership,
+    rights: roleRights[role]
+  }
 }
 
 export const validateRights = async (...neededRights: AccessRight[]) => {

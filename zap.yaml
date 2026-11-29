@@ -48,7 +48,7 @@ jobs:
         # Disabled reason: Next.js handles caching itself
       - id: 10112
         threshold: 'OFF'
-        # Disabled reason: NextAuth's internal functionality
+        # Disabled reason: Better Auth session cookies are expected session management
       - id: 10055
         threshold: 'OFF'
         # Disabled reason: Next.js uses eval & inline in intercepted & parallel routes f.ex

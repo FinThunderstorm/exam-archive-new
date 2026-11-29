@@ -1,7 +1,6 @@
 import { z } from 'zod'
 import { urlForCourse } from './courses'
 import { fileDownloadUrl } from './files'
-import type { DefaultUser } from 'next-auth'
 
 export type CourseId = number
 
@@ -67,32 +66,6 @@ export enum UserMembership {
 }
 
 export type UserRights = { [right in AccessRight]: boolean }
-
-export interface TarpistoUser extends DefaultUser {
-  role: UserRole
-  membership: UserMembership
-  rights: { [right in AccessRight]: boolean }
-}
-
-declare module 'next-auth' {
-  interface Session {
-    user?: User
-  }
-
-  interface User {
-    role: UserRole
-    membership: UserMembership
-    rights: { [right in AccessRight]: boolean }
-  }
-}
-
-declare module 'next-auth/jwt' {
-  interface JWT {
-    role: UserRole
-    membership: UserMembership
-    rights: { [right in AccessRight]: boolean }
-  }
-}
 
 export const FileLI = z
   .object({

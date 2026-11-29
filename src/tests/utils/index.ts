@@ -1,84 +1,69 @@
-import { encode } from 'next-auth/jwt'
 import type { BrowserContext } from '@playwright/test'
+import { makeSignature, symmetricEncodeJWT } from 'better-auth/crypto'
 import config from '@lib/config'
-import {
-  UserMembership,
-  type UserRights,
-  UserRole,
-  type AccessRight
-} from '@lib/types'
+import { UserMembership, UserRole } from '@lib/types'
 
-const roleRights: {
-  [role in UserRole]: { [right in AccessRight]: boolean }
-} = {
-  [UserRole.Kayttaja]: {
-    access: true,
-    upload: true,
-    remove: false,
-    rename: false
-  },
-  [UserRole.Tenttiarkistovirkailija]: {
-    access: true,
-    upload: true,
-    remove: true,
-    rename: true
-  },
-  [UserRole.Jasenvirkailija]: {
-    access: true,
-    upload: true,
-    remove: false,
-    rename: true
-  },
-  [UserRole.Virkailija]: {
-    access: true,
-    upload: true,
-    remove: false,
-    rename: true
-  },
-  [UserRole.Yllapitaja]: {
-    access: true,
-    upload: true,
-    remove: true,
-    rename: true
-  }
-}
+const MAX_AGE = 60 * 60
 
-export const getToken = async (
-  userRole?: UserRole,
-  userMembership?: UserMembership,
-  userRights?: UserRights
+// Crafts the two Better Auth cookies the server would set after an OIDC login.
+export const getAuthCookies = async (
+  role = UserRole.Yllapitaja,
+  membership = UserMembership.Jasen,
+  name = `test-${role}`
 ) => {
-  const role = userRole || UserRole.Yllapitaja
-  const rights = userRights ? userRights : roleRights[role]
-  const token = await encode({
-    token: {
-      name: `test-${userRole}`,
-      role,
-      membership: userMembership || UserMembership.Jasen,
-      rights
+  const secret = config.AUTH_SECRET
+  const now = new Date()
+  const expiresAt = new Date(now.getTime() + MAX_AGE * 1000)
+  const token = crypto.randomUUID()
+  const userId = crypto.randomUUID()
+  const sessionData = await symmetricEncodeJWT(
+    {
+      session: {
+        id: crypto.randomUUID(),
+        token,
+        userId,
+        expiresAt,
+        createdAt: now,
+        updatedAt: now
+      },
+      user: {
+        id: userId,
+        name,
+        email: `${userId}@users.tko-aly.fi`,
+        emailVerified: true,
+        createdAt: now,
+        updatedAt: now,
+        role,
+        membership
+      },
+      updatedAt: now.getTime(),
+      version: '1'
     },
-    secret: config.USER_SERVICE_SECRET
-  })
-  return token
+    secret,
+    'better-auth-session',
+    MAX_AGE
+  )
+  const cookie = {
+    domain: '127.0.0.1',
+    path: '/',
+    httpOnly: true,
+    sameSite: 'Lax' as const,
+    expires: -1,
+    secure: false
+  }
+  return [
+    {
+      ...cookie,
+      name: 'better-auth.session_token',
+      value: `${token}.${await makeSignature(token, secret)}`
+    },
+    { ...cookie, name: 'better-auth.session_data', value: sessionData }
+  ]
 }
 
 export const setAuthentication = async (
   context: BrowserContext,
-  userRole?: UserRole,
-  userMembership?: UserMembership,
-  userRights?: UserRights
-) => {
-  const token = await getToken(userRole, userMembership, userRights)
-
-  return await context.addCookies([
-    {
-      name: 'next-auth.session-token',
-      value: token,
-      domain: '127.0.0.1',
-      path: '/',
-      httpOnly: true,
-      sameSite: 'Lax',
-      expires: -1
-    }
-  ])
-}
+  role?: UserRole,
+  membership?: UserMembership,
+  name?: string
+) => context.addCookies(await getAuthCookies(role, membership, name))
