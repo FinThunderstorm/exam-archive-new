@@ -111,18 +111,7 @@ export const roleRights: {
 export const getSessionUser = async () => {
   const session = await auth.api.getSession({ headers: await headers() })
 
-  if (!session) {
-    if (config.APP_ENV === 'development' || config.APP_ENV === 'test') {
-      return {
-        id: '1',
-        name: 'dev',
-        role: UserRole.Yllapitaja,
-        membership: UserMembership.Jasen,
-        rights: roleRights[UserRole.Yllapitaja]
-      }
-    }
-    redirect('/auth/signin')
-  }
+  if (!session) redirect('/auth/signin')
 
   const role = session.user.role as UserRole
   return {
@@ -137,9 +126,6 @@ export const getSessionUser = async () => {
 export const validateRights = async (...neededRights: AccessRight[]) => {
   const user = await getSessionUser()
 
-  if (!user) {
-    return false
-  }
   if (!user.rights) return false
   if (!user.membership) return false
   if (!isActiveMember(user.membership)) return false

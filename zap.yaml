@@ -104,7 +104,7 @@ jobs:
           # Disabled reason: False positive, SQL statements are prepared statements
         - id: 90027
           threshold: 'OFF'
-          # Disabled reason: In test environment NextAuth is bypassed partially and therefore does change cookies
+          # Disabled reason: ZAP sends the session cookies as a fixed header on every request, so dropping cookies can't be tested
         - id: 20012
           threshold: 'OFF'
           # Disabled reason: Server Actions are already using same origin check for requests coming, ref: https://nextjs.org/docs/app/api-reference/next-config-js/serverActions#allowedorigins

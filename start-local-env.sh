@@ -36,7 +36,7 @@ function main() {
 
     tmux select-pane -t 1
     tmux send-keys "./scripts/start-dev-s3-db.sh" C-m
-    tmux select-pane -t 1 -T "db & s3 logs"
+    tmux select-pane -t 1 -T "db, s3 & oidc logs"
 
     tmux select-pane -t 0
     tmux set pane-border-status top

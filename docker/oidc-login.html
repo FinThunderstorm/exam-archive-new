@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mock user-service login</title>
+<style>body{font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;margin-top:10vh}form{margin:.4em}button{width:20em;padding:1em;font-size:1.1em;cursor:pointer}</style></head>
+<body>
+<h1>Mock user-service login</h1>
+<form method="post"><input type="hidden" name="username" value="yllapitaja-jasen"><input type="hidden" name="claims" value='{"nickname":"dev","role":"yllapitaja","membership":"jasen"}'><button>yllapitaja jasen</button></form>
+<form method="post"><input type="hidden" name="username" value="virkailija-jasen"><input type="hidden" name="claims" value='{"nickname":"virkailija","role":"virkailija","membership":"jasen"}'><button>virkailija jasen</button></form>
+<form method="post"><input type="hidden" name="username" value="jasenvirkailija-jasen"><input type="hidden" name="claims" value='{"nickname":"jasenvirkailija","role":"jasenvirkailija","membership":"jasen"}'><button>jasenvirkailija jasen</button></form>
+<form method="post"><input type="hidden" name="username" value="tenttiarkistovirkailija-jasen"><input type="hidden" name="claims" value='{"nickname":"tenttiarkistovirkailija","role":"tenttiarkistovirkailija","membership":"jasen"}'><button>tenttiarkistovirkailija jasen</button></form>
+<form method="post"><input type="hidden" name="username" value="kayttaja-jasen"><input type="hidden" name="claims" value='{"nickname":"kayttaja","role":"kayttaja","membership":"jasen"}'><button>kayttaja jasen</button></form>
+<form method="post"><input type="hidden" name="username" value="kayttaja-ei-jasen"><input type="hidden" name="claims" value='{"nickname":"kayttaja","role":"kayttaja","membership":"ei-jasen"}'><button>kayttaja ei-jasen</button></form>
+</body>
+</html>

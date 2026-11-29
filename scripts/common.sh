@@ -82,8 +82,10 @@ function npm_ci() {
 }
 
 function start_db_s3() {
-    echo "::group::Starting database and S3"
-    compose_cmd up -d --build --wait db s3
+    echo "::group::Starting database, S3 and mock OIDC provider"
+    compose_cmd up -d --build --wait db s3 oidc
+    curl --silent --fail --retry 30 --retry-all-errors --retry-delay 1 \
+      "http://$(compose_cmd port oidc 8080)/tkoaly/.well-known/openid-configuration" > /dev/null
     echo "::endgroup::"
 }
 
@@ -144,7 +146,7 @@ function get_environment_variables() {
         export PG_CONNECTION_STRING=${PG_CONNECTION_STRING:-"postgresql://tarpisto:tarpisto@$(compose_cmd port db 5432)/tarpisto"}
 
         export USER_SERVICE_SERVICE_ID=${USER_SERVICE_SERVICE_ID:-"11188b9c-9534-4faf-8355-60973b720647"}
-        export USER_SERVICE_URL=${USER_SERVICE_URL:-"http://127.0.0.1:8080"}
+        export USER_SERVICE_URL=${USER_SERVICE_URL:-"http://$(compose_cmd port oidc 8080)/tkoaly"}
         export USER_SERVICE_SECRET=${USER_SERVICE_SECRET:-"catlike-meringue-tying-PASTERN-bed-simply"}
 
         export AUTH_SECRET=${AUTH_SECRET:-"catlike-meringue-tying-PASTERN-bed-simply"}

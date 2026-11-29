@@ -1,7 +1,7 @@
 import { test as base, type Page } from '@playwright/test'
 import { CourseList } from './courseList'
 import { FileList } from './fileList'
-import { getAuthCookies, setAuthentication } from '../utils'
+import { authFile, setAuthentication } from '../utils'
 import { UserMembership, UserRole } from '@lib/types'
 
 type Fixtures = {
@@ -24,10 +24,7 @@ export const test = base.extend<Fixtures>({
     const fileList = new FileList(page)
     await use(fileList)
   },
-  // biome-ignore lint/correctness/noEmptyPattern: Playwright requires object destructuring here
-  storageState: async ({}, use) => {
-    await use({ cookies: await getAuthCookies(), origins: [] })
-  },
+  storageState: authFile(),
   noActiveMembershipPage: async ({ page, context }, use) => {
     await setAuthentication(context, UserRole.Kayttaja, UserMembership.EiJasen)
     await use(page)

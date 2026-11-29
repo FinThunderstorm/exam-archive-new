@@ -1,15 +1,9 @@
 import { test, expect } from '@playwright/test'
-import { UserMembership, UserRole } from '@lib/types'
 import { setAuthentication } from './utils'
 
 test.describe('pages run under the nonce CSP', () => {
   test.beforeEach(async ({ context }) => {
-    await setAuthentication(
-      context,
-      UserRole.Yllapitaja,
-      UserMembership.Jasen,
-      'dev'
-    )
+    await setAuthentication(context)
   })
 
   for (const path of ['/', '/this-page-does-not-exist']) {

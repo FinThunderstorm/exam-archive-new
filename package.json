@@ -5,7 +5,7 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H 127.0.0.1",
     "start": "next start",
     "build": "next build",
     "db:migrate": "knex migrate:latest",

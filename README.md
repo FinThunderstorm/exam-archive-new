@@ -19,12 +19,12 @@ Actually new exam archive. And a little bit more.
 ### Quick guide
 
 1. Run `start-local-env.sh`. This will set up development environment and runs all needed commands. Script will also tell if you are missing some tooling listed below.
-2. _(OPTIONAL)_ If you want to test with realish users, set up `user-service` and make sure that there's a service for Tärpistö, might need to change the permission bits to `770`. By default, the service will just skip authentication and log you in. If local user service cookie is detected, Tärpistö tries to authenticate against it.
+2. _(OPTIONAL)_ If you want to test with realish users, set up `user-service` and make sure that there's a service for Tärpistö, might need to change the permission bits to `770`. By default, you sign in through the mock OIDC provider from `docker-compose.yml`, where you pick a role and membership from preset buttons (`docker/oidc-login.html`). Point `USER_SERVICE_URL` at your user-service to use it instead.
 3. Then go to <http://127.0.0.1:9000>
 
 ### Other good to know commands
 
-- `run-local-prod.sh` will start prod-like environment locally for testing Docker image. There is `APP_ENV=development` enabled for bypassing user service authentication.
+- `run-local-prod.sh` will start prod-like environment locally for testing Docker image. Logging in does not work there yet: the container can't reach the mock OIDC provider on the host.
 - `run-security-scan.sh` runs ZAProxy's zap-full-scan.py against app. Mainly used in CI, but also working locally.
 - `run-tests.sh` runs Playwright test suite against app.
 - `seed-dev-db.sh` runs database seeds against local development database (full set; `npm run db:seed:small` seeds three courses, used by the security scan). Only needed if you want to have some development test data. Tests handles seeding itself.
@@ -60,7 +60,7 @@ The `.dockerignore` is configured to work as a whitelist so if you add new files
 | `APP_ENV`                 | APP_ENV defines if selected app functions allowed in current environment. For example this is used to limit `/admin` to dev only. Created because Next.js enforces NODE_ENV values in dev and prod. | App                          | `development` for dev, `production` for prod                                            |
 | `PG_CONNECTION_STRING`    | Database connection string                                                                                                                                                                          | Storing course and exam info | `postgresql://tarpisto:tarpisto@tarpisto:5432/tarpisto`                                 |
 | `USER_SERVICE_SERVICE_ID` | The UUID that you've assigned to this service in `user-service`                                                                                                                                     | Logging in, auth             | `11188b9c-9534-4faf-8355-60973b720647`                                                  |
-| `USER_SERVICE_URL`        | The address of the user service                                                                                                                                                                     | Logging in, auth             | `http://127.0.0.1:8080`                                                                 |
+| `USER_SERVICE_URL`        | The address of the user service. Locally defaults to the mock OIDC provider from `docker-compose.yml`, where you sign in with preset role and membership buttons. | Logging in, auth             | `http://127.0.0.1:8080`                                                                 |
 | `USER_SERVICE_SECRET`     | The secret value that you've assigned to this service in `user-service`.                                                                                                                            | Logging in, auth             | `catlike-meringue-tying-PASTERN-bed-simply`                                             |
 | `AUTH_URL`                | Public url of the deployment, used for the OAuth callback url. Falls back to `NEXTAUTH_URL`.                                                                                                        | Logging in, auth             | `http://127.0.0.1:9000`                                                                 |
 | `AUTH_SECRET`             | Secret for encrypting session cookies. Falls back to `NEXTAUTH_SECRET`.                                                                                                                                 | Logging in, auth             | `catlike-meringue-tying-PASTERN-bed-simply`                                             |

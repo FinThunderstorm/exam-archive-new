@@ -1,15 +1,9 @@
 import { test, expect } from '@playwright/test'
-import { UserMembership, UserRole } from '@lib/types'
 import { setAuthentication } from './utils'
 
 test.describe('frontpage of Tärpistö works', () => {
   test.beforeEach(async ({ page, context }) => {
-    await setAuthentication(
-      context,
-      UserRole.Yllapitaja,
-      UserMembership.Jasen,
-      'dev'
-    )
+    await setAuthentication(context)
 
     await page.goto('/')
   })

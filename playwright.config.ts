@@ -53,8 +53,10 @@ const config: PlaywrightTestConfig = {
   },
   /* Configure projects for major browsers */
   projects: [
+    { name: 'setup', testMatch: /.*\.setup\.ts/ },
     {
       name: 'Desktop Chromium',
+      dependencies: ['setup'],
       use: {
         ...devices['Desktop Chrome']
       }
@@ -62,12 +64,14 @@ const config: PlaywrightTestConfig = {
 
     {
       name: 'Desktop Firefox',
+      dependencies: ['setup'],
       use: {
         ...devices['Desktop Firefox']
       }
     },
     {
       name: 'Mobile Chrome',
+      dependencies: ['setup'],
       use: {
         ...devices['Pixel 5']
       }
