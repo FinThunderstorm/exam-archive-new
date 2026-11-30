@@ -1,0 +1,85 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices",
+    "customManagers:biomeVersions"
+  ],
+  "minimumReleaseAge": "7 days",
+  "forkProcessing": "disabled",
+  "prConcurrentLimit": 5,
+  "enabledManagers": [
+    "nvm",
+    "npm",
+    "dockerfile",
+    "docker-compose",
+    "github-actions",
+    "custom.jsonata"
+  ],
+  "packageRules": [
+    {
+      "matchDatasources": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch"
+      ],
+      "minimumReleaseAge": "7 days",
+      "description": "config:best-practices sets 3 days for npm through a packageRule, which beats the top-level minimumReleaseAge"
+    },
+    {
+      "matchManagers": [
+        "npm"
+      ],
+      "description": "Keep every npm version exact. config:best-practices only pins devDependencies",
+      "rangeStrategy": "pin"
+    },
+    {
+      "matchManagers": [
+        "nvm",
+        "npm",
+        "dockerfile"
+      ],
+      "matchPackageNames": [
+        "node",
+        "@types/node"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": "Node.js major updates",
+      "description": "Node.js majors are bumped manually after checking the runtime and tooling support them",
+      "enabled": false
+    },
+    {
+      "matchManagers": [
+        "nvm",
+        "npm",
+        "dockerfile"
+      ],
+      "matchPackageNames": [
+        "node",
+        "@types/node"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "Node.js",
+      "description": "Keep .nvmrc, the Dockerfile base image and the types in step"
+    },
+    {
+      "matchManagers": [
+        "docker-compose"
+      ],
+      "matchPackageNames": [
+        "tarpisto/**",
+        "tarpisto-playwright"
+      ],
+      "description": "Built locally, not pulled from a registry",
+      "enabled": false
+    }
+  ]
+}
