@@ -21,6 +21,7 @@ const Input = ({
       placeholder={placeholder}
       defaultValue={defaultValue}
       required
+      pattern=".*\S.*"
     />
   )
 }
