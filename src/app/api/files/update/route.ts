@@ -1,3 +1,4 @@
+import { CopyObjectCommand } from '@aws-sdk/client-s3'
 import { type NextRequest, NextResponse } from 'next/server'
 import { parseBody } from '@lib/api'
 import { create as contentDisposition } from 'content-disposition'
@@ -57,18 +58,20 @@ export const POST = async (req: NextRequest) => {
     // object
     const s3key = updatedFile.filePath
     try {
-      await s3.copyObject({
-        CopySource: `${configs.AWS_S3_BUCKET_ID}/${s3key}`,
-        Bucket: configs.AWS_S3_BUCKET_ID,
-        Key: s3key,
-        ACL: 'private',
-        ContentType: updatedFile.mimeType,
-        ContentDisposition: contentDisposition(updatedFile.fileName, {
-          type: 'inline',
-          fallback: transliterate(updatedFile.fileName)
-        }),
-        MetadataDirective: 'REPLACE'
-      })
+      await s3.send(
+        new CopyObjectCommand({
+          CopySource: `${configs.AWS_S3_BUCKET_ID}/${s3key}`,
+          Bucket: configs.AWS_S3_BUCKET_ID,
+          Key: s3key,
+          ACL: 'private',
+          ContentType: updatedFile.mimeType,
+          ContentDisposition: contentDisposition(updatedFile.fileName, {
+            type: 'inline',
+            fallback: transliterate(updatedFile.fileName)
+          }),
+          MetadataDirective: 'REPLACE'
+        })
+      )
     } catch (e) {
       // s3 failed! revert!
       await updateFile(fileId, type, oldName.fileName)

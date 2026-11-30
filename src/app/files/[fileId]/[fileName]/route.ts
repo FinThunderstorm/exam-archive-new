@@ -1,3 +1,4 @@
+import { GetObjectCommand } from '@aws-sdk/client-s3'
 import { NextResponse } from 'next/server'
 
 import config from '@lib/config'
@@ -30,10 +31,12 @@ export const GET = async (
 
   verifyFileName(fileId, file.fileName, fileName)
 
-  const stream = await s3.getObject({
-    Bucket: config.AWS_S3_BUCKET_ID,
-    Key: file.filePath
-  })
+  const stream = await s3.send(
+    new GetObjectCommand({
+      Bucket: config.AWS_S3_BUCKET_ID,
+      Key: file.filePath
+    })
+  )
 
   if (!stream?.Body) {
     return new NextResponse('404 File not found', { status: 404 })
