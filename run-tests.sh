@@ -21,6 +21,7 @@ function main() {
 
     echo "::group::Lint and typecheck"
     npx biome check
+    npx next typegen
     npx tsc --noEmit
     echo "::endgroup::"
 
